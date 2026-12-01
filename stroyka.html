@@ -472,6 +472,7 @@
     .kp-h { break-after: avoid; }
   }
 [hidden] {display:none !important}
+.print-value {display:none}
 .workflow-head,.room-next {border:1px solid var(--line-strong);border-radius:12px;background:var(--card);padding:14px 16px;margin:10px 0}
 .workflow-head,.catalog-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .workflow-head small {display:block;color:var(--ink-2);font-size:13px}
@@ -526,7 +527,15 @@
   .kp-sheet input::placeholder,.kp-sheet textarea::placeholder {color:transparent}
   .kp-foot .cell:has(input:placeholder-shown),.kp-foot:not(:has(input:not(:placeholder-shown))) {display:none}
   .kp-sheet .kp-comment:has(textarea:placeholder-shown){display:none}
-  #printedDetails {break-inside:avoid}
+  #printedDetails {break-inside:avoid;margin-top:9px;padding-top:5px}
+  .kp-head {padding-bottom:7px}.kp-to {margin:9px 0}.kp-h {margin:12px 0 5px;font-size:15px}
+  .kp-intro {margin-bottom:7px}.kp-total {margin:8px 0 2px;padding-top:5px}
+  .kp-stages td,.kp-stages th {padding:4px 5px}.kp-line {padding:3px 0}.kp-foot {margin-top:10px;padding-top:6px}
+  .kp-terms li {margin:1px 0}.kp-timeline {height:19px;margin:5px 0}
+  .kp-sheet input,.kp-sheet textarea {display:none}
+  .kp-sheet .print-value {display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+  .kp-co .print-value {font-size:20px;font-weight:800}.kp-num .print-value {font-weight:700}
+  .kp-sheet .print-value:empty {display:none}
 }
 </style>
 </head>
@@ -3458,6 +3467,14 @@ function bindFieldWorkflow() {
   };
   byId('removeLogo').onclick=()=>{delete S.kp.logo;renderBrand();save();};
 }
+function refreshPrintValues() {
+  document.querySelectorAll('.kp-sheet input,.kp-sheet textarea').forEach(input=>{
+    let copy=input.nextElementSibling;
+    if(!copy?.classList.contains('print-value')){copy=el('span','print-value');input.after(copy);}
+    copy.textContent=input.value;
+  });
+}
+window.addEventListener('beforeprint',refreshPrintValues);
 function restoreFieldWorkflow() {
   const existing=hasProject();
   resetWorkflowView();
