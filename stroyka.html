@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-release="2026-12-field-1">
+<html lang="ru" data-release="2026-12-company-2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -537,6 +537,7 @@
   .kp-co .print-value {font-size:20px;font-weight:800}.kp-num .print-value {font-weight:700}
   .kp-sheet .print-value:empty {display:none}
 }
+.offer-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer-card {border:1px solid #b9bec6;padding:12px;border-radius:8px;min-width:0;overflow-wrap:anywhere}.offer-card p,#benefitsText {white-space:pre-line}.offer-card p {margin:.4em 0}.workspace-panel input,#offerName,#kpOffer {width:100%;max-width:32rem}.workspace-panel p {margin:.65em 0}.workspace-panel button {margin:3px}.workspace-panel label,#kpOfferWrap {display:block}.workspace-panel input {display:block;padding:8px}.desk-list {display:flex;flex-wrap:wrap;gap:6px}.desk-status {color:var(--ink-2);font-size:.9em}#kpOfferWrap {max-width:22rem}.offer-card strong {color:#192f42}@media screen and (max-width:600px){.offer-cards {grid-template-columns:1fr}}@media print {.offer-cards {gap:5mm}.offer-card {padding:2mm}}
 </style>
 </head>
 <body>
@@ -578,8 +579,17 @@
   </div>
 
   </details>
+  <details class="card workspace-panel" id="deskPanel"><summary><span class="sec-title">Мои черновики и устройства</span></summary><div class="card-body">
+    <p>Замеры сохраняются во время работы. Откройте сохранённый объект, чтобы продолжить с той же комнаты.</p>
+    <div class="route-buttons"><button id="deskNew" class="btn" type="button">Начать другой объект</button><button id="deskRefresh" class="btn" type="button">Обновить список</button></div><div id="deskList" class="desk-list"></div><p id="deskStatus" role="status" class="desk-status"></p>
+    <details><summary>Связать телефон и компьютер</summary><p>На первом устройстве создайте ключ. Введите его один раз на втором устройстве. После подключения черновики с этого устройства будут доступны на связанных устройствах. Владелец ключа может читать и менять их.</p>
+    <button class="btn" type="button" id="deskCreate">Создать ключ мастерской</button><button class="btn" id="deskReveal" type="button" hidden>Показать ключ</button>
+    <div id="deskJoin"><label>Ключ с другого устройства<input id="deskKey" autocomplete="off" spellcheck="false" type="password"></label><button class="btn" id="deskConnect" type="button">Подключить устройство</button></div>
+    <div id="deskSecret" hidden><label>Сохраните ключ в надёжном месте<input id="deskCode" readonly></label><button id="deskCopy" class="btn" type="button">Скопировать ключ</button><button id="deskHide" class="btn" type="button">Скрыть</button></div></details></div></details>
+  <details class="card workspace-panel" id="offerPanel"><summary><span class="sec-title">Варианты отделки</span><span id="offerBadge" class="sec-badge"></span></summary><div class="card-body"><p>Второй вариант начинается с копии сметы. Размеры общие, материалы, расценки и скидки можно менять отдельно.</p><button class="btn" id="firstOffer" type="button">Добавить второй вариант</button>
+    <div id="pairControls" hidden><div class="route-buttons"><button id="offer0" class="btn" type="button"></button><button id="offer1" class="btn" type="button"></button></div><label>Название открытого варианта<input id="offerName" maxlength="100"></label><button class="btn" id="keepOffer" type="button">Оставить только открытый вариант</button></div></div></details>
   <details id="transferCard" class="card"><summary><span class="sec-title">Без интернета и перенос на ноутбук</span></summary><div class="card-body">
-    <div id="installBlock" hidden><button id="installApp" class="btn" type="button">Добавить на главный экран</button><p id="installHint" role="status" hidden></p></div><p id="offlineState" role="status">Проверяем готовность к работе без сети…</p><p>Перед выездом откройте калькулятор с интернетом. На другом устройстве откройте калькулятор, выберите файл объекта и продолжите с той же комнаты. В файле будут замеры, черновик сметы и оформление КП.</p>
+    <div id="installBlock" hidden><button id="installApp" class="btn" type="button">Добавить на главный экран</button><p id="installHint" role="status" hidden></p></div><p id="offlineState" role="status">Проверяем готовность к работе без сети…</p><p>Перед выездом откройте калькулятор с интернетом. Свяжите устройства в разделе «Мои черновики и устройства». После появления связи черновики передаются автоматически. Для резервной копии можно скачать файл. В файле будут замеры, черновик сметы и оформление КП.</p>
     <div class="route-buttons"><button type="button" class="btn" id="exportProject">Скачать файл объекта</button><button type="button" class="btn" id="importProject">Открыть файл объекта</button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
     <div id="transferConfirm" hidden><p id="importSummary"></p><button class="btn" type="button" id="cancelImport">Отмена</button> <button class="btn gold" type="button" id="applyImport">Открыть объект</button></div>
     <p id="transferStatus" role="status"></p></div></details>
@@ -732,7 +742,8 @@
     <button class="btn" id="kpShare" type="button">Поделиться</button>
     <button class="btn gold" id="kpDeal" type="button">К договору и предоплате →</button>
   </div>
-  <details class="brand-controls" id="brandControls"><summary>Логотип и реквизиты исполнителя</summary><div class="brand-controls-body"><label>Логотип PNG или JPEG<input id="brandFile" type="file" accept="image/png,image/jpeg"></label><button type="button" class="btn" id="removeLogo" hidden>Убрать логотип</button><label>Реквизиты для КП и договора<textarea id="kpDetails" rows="3" placeholder="Название, ИНН, банковские реквизиты"></textarea></label></div></details>
+  <details class="brand-controls" id="brandControls"><summary>О компании, преимущества и реквизиты</summary><div class="brand-controls-body"><label>Логотип PNG или JPEG<input id="brandFile" type="file" accept="image/png,image/jpeg"></label><button type="button" class="btn" id="removeLogo" hidden>Убрать логотип</button><label>Реквизиты для КП и договора<textarea id="kpDetails" rows="3" placeholder="Название, ИНН, банковские реквизиты"></textarea></label><label>Почему заказчик выбирает вашу компанию<textarea id="kpBenefits" rows="4" placeholder="Каждый аргумент с новой строки. Укажите подтверждаемые условия именно вашей компании."></textarea></label><button id="rememberBenefits" class="btn" type="button">Использовать этот текст в новых КП</button></div></details>
+  <div class="brand-controls" id="kpOfferWrap" hidden><label>Вариант для подробной сметы и договора<select id="kpOffer"></select></label></div>
   <div class="kp-sheet">
     <div class="kp-head"><img id="brandLogo" alt="Логотип исполнителя" hidden>
       <div class="kp-co" style="flex:1; min-width: 220px;">
@@ -754,7 +765,8 @@
     <p class="kp-intro">Благодарим за обращение. Ниже — расчёт стоимости и сроков работ по вашему объекту,
       разбитый на этапы. Согласованные объёмы и стоимость работ войдут в приложение к договору.</p>
 
-    <div class="kp-total"><div class="t">Итого по проекту</div><div class="v" id="kpTotal">0 ₽</div></div>
+    <section id="benefitsBox" hidden><div class="kp-h">Почему выбирают нас</div><p id="benefitsText"></p></section>
+    <section id="offerComparison" hidden></section><div class="kp-total"><div class="t">Итого по проекту</div><div class="v" id="kpTotal">0 ₽</div></div>
     <div class="kp-h">Этапы и сроки</div>
     <div class="kp-timeline" id="kpTimeline"></div>
     <div class="kp-tl-note" id="kpTlNote"></div>
@@ -807,9 +819,9 @@
     <details id="guideRoom"><summary>Как замерить комнату?</summary><ol><li>Выберите единицы и форму пола. Для прямоугольника измерьте две соседние стены и высоту потолка. Для сложной комнаты введите площадь в м² и полный периметр.</li><li>Добавьте двери и окна. Площадь проёмов вычтется из стен, ширина дверей — из длины плинтуса.</li><li>Проверьте объёмы. Комната 4000 × 3000 мм даёт 12 м² пола. Переключатель мм/см сохраняет фактический размер.</li></ol></details>
     <details id="guideElements"><summary>Как учесть нишу, выступ, откос или трубу?</summary><ol><li>В комнате выберите элемент в поле «Что нашли на объекте» и нажмите «Добавить элемент».</li><li>Укажите размеры и место. Для трубы запишите, например, «стена с окном, 800 мм от левого угла до центра трубы». Высоту отсчитывайте от верха готового пола.</li><li>Для ведомости оставьте «Только зафиксировать на замере». Для сметы выберите отделку или монтаж, проверьте количество, расход и цены, затем подтвердите строки.</li></ol></details>
     <details id="guideEstimate"><summary>Как перенести объёмы в смету и проверить строки?</summary><ol><li>Для пола нажмите «Добавить только работу» либо «Подобрать работу и материалы». Во втором случае выберите покрытие и укажите цены материалов. Снимите отметку с материалов заказчика.</li><li>Для других поверхностей выберите объём и работу в блоке «Работы по обмеру». Для отдельных элементов используйте их комплект отделки. Одну и ту же работу учитывайте один раз.</li><li>Откройте «Проверить строки помещения» и сверьте количества. Правка количества в каталоге переводит позицию этой комнаты на ручной ввод.</li><li>Проверьте сроки, скидку и условия. Процент материалов действует на работы каталога, материалы комплектов идут отдельными строками.</li></ol></details>
-    <details id="guideQuote"><summary>Как оформить КП со своим логотипом?</summary><p>Заполните «Объект и клиент», откройте КП. Впишите компанию и контакты, раскройте «Логотип и реквизиты исполнителя». Проверьте итог, срок и аванс. «Скачать PDF» открывает печать: выберите сохранение в PDF. Готовый файл можно отправить, когда появится связь.</p></details>
+    <details id="guideQuote"><summary>Как оформить КП со своим логотипом?</summary><p>Заполните «Объект и клиент», откройте КП. Впишите компанию и контакты, раскройте «О компании, преимущества и реквизиты». Проверьте итог, срок и аванс. «Скачать PDF» открывает печать: выберите сохранение в PDF. Готовый файл можно отправить, когда появится связь.</p></details>
     <details id="guideDeal"><summary>Как оформить договор и отметить предоплату?</summary><ol><li>В КП откройте «К договору и предоплате». Проверьте стороны, объект, сумму и аванс, зафиксируйте согласованную смету.</li><li>Вставьте текст договора вашей компании и сохраните. Проверьте договор со сметой. Стороны могут поставить подписи на экране или подписать распечатку. Для бумажного экземпляра укажите дату и номер подписанного документа.</li><li>Сохраните подписанный экземпляр в PDF. После поступления денег внесите фактическую сумму, дату и номер операции. Открыть сделку повторно можно через «Сметы и сделки».</li></ol></details>
-    <details id="guideStorage"><summary>Как продолжить позже или на ноутбуке?</summary><p>Черновик сохраняется на этом устройстве. «Сохранить версию в архив» создаёт отдельную копию сметы. «Очистить текущий объект» удаляет текущий черновик, архивные версии и сделки остаются.</p><p>Перед выездом откройте «Без интернета и перенос на ноутбук» и дождитесь сообщения о готовности. Для переноса скачайте файл объекта и откройте его через тот же раздел на другом устройстве. Архив и журнал подписанных сделок остаются на исходном устройстве. Подписанный договор передавайте в PDF.</p></details>
+    <details id="guideStorage"><summary>Как продолжить позже или на ноутбуке?</summary><p>Черновик сохраняется на этом устройстве. «Начать другой объект» сохраняет текущий обмер в списке черновиков. «Сохранить версию в архив» создаёт отдельную копию, даже если работы ещё не выбраны. «Очистить текущий объект» удаляет текущий черновик, архивные версии и сделки остаются.</p><p>Перед выездом откройте «Без интернета и перенос на ноутбук» и дождитесь сообщения о готовности. Для переноса скачайте файл объекта и откройте его через тот же раздел на другом устройстве. Для автоматической передачи свяжите устройства через «Мои черновики и устройства». Объект можно открыть в калькуляторе, менять и выпускать новое КП. Архивные версии и журнал подписанных сделок остаются на исходном устройстве. Подписанный договор передавайте в PDF.</p></details>
     <details id="guideCatalog"><summary>Где изменить прайс, добавить свою работу и выгрузить смету?</summary><p>В «Прайсе работ» можно скачать шаблон и загрузить свой список. Быстро найти строку поможет поиск в каталоге. Для разовой услуги заполните «Добавить свою работу» в нужной вкладке. Внизу сметы доступны CSV для Excel, JSON для CRM и сравнение с другой сметой.</p></details>
   </div>
 </dialog>
@@ -1091,7 +1103,9 @@ function saveArc(a) { try { localStorage.setItem(ARC_KEY, JSON.stringify(a)); re
 
 function save() {
   try {
+    if(hasProject() && !S.deskId) S.deskId='d'+uid();
     localStorage.setItem(LS_KEY, JSON.stringify(S));
+    scheduleDesk();
     setDraftStatus('Черновик сохранён в этом браузере');
     return true;
   } catch {
@@ -1673,19 +1687,36 @@ function elementPackage(f, m) {
     if (g.bends) material('bend','Отвод' + dn,'шт',g.bends,1);
     if (g.tees) material('tee','Тройник' + dn,'шт',g.tees,1);
   }
+  for (const item of f.extraMaterials || []) material(item.key,item.name,item.unit,g.area || g.run,1);
   const reserve = optionalNumber(f.reserve);
   let error = Number.isFinite(reserve) ? '' : 'Проверьте процент запаса.';
   for (const row of rows) {
     const edit = f.edits[row.key] || {};
     const use = value => value !== '' && value != null;
-    const factor = use(edit.factor) ? optionalNumber(edit.factor) : row.factor;
+    let factor = use(edit.factor) ? optionalNumber(edit.factor) : row.factor;
+    let multiplier=1;
+    const thickness=row.kind==='material' && (['mix','filler','glue'].includes(row.key) || (row.key.startsWith('extra') && row.unit==='кг'));
+    if (thickness && (use(edit.thickness) || use(edit.referenceThickness))) {
+      multiplier=measureNumber(edit.thickness)/measureNumber(edit.referenceThickness);
+      if (edit.enabled!==false && !Number.isFinite(multiplier)) error ||= 'Укажите обе толщины слоя в миллиметрах.';
+    }
+    if (row.kind==='material' && ['primer','paintMat'].includes(row.key) && use(edit.layers)) {
+      const layers=measureNumber(edit.layers);
+      if (edit.enabled!==false && !Number.isSafeInteger(layers)) error ||= 'Число слоёв должно быть целым и положительным.';
+      multiplier=layers;
+      if (row.key==='paintMat' && !use(edit.factor)) factor=row.factor/2;
+    }
     const bulk = row.kind === 'material' && row.unit !== 'шт';
-    const autoQty = roundedQty(row.base * factor * (bulk ? 1 + reserve / 100 : 1));
+    const autoQty = roundedQty(row.base * factor * multiplier * (bulk ? 1 + reserve / 100 : 1));
     row.autoQty = autoQty;
     row.qty = use(edit.qty) ? optionalNumber(edit.qty) : autoQty;
     row.price = use(edit.price) ? optionalNumber(edit.price) : row.defaultPrice;
     row.enabled = edit.enabled !== false;
     row.title = edit.name?.trim() || row.name;
+    const coatCount=f.edits.paintMat?.layers;
+    if (use(coatCount) && (row.key==='paint' || (row.key==='paintMat' && !edit.name?.trim()))) {
+      row.title=(row.key==='paintMat'?'Краска':'Окраска')+' · слоёв: '+coatCount;
+    }
     row.total = Math.round(row.qty * row.price * 100) / 100;
     if (row.enabled && (!(row.qty > 0) || !Number.isFinite(row.total) || !Number.isSafeInteger(Math.ceil(row.total * 100)) || (row.unit === 'шт' && !Number.isInteger(row.qty))))
       error ||= 'Укажите количество и цену у каждой выбранной строки. Для материала заказчика снимите отметку.';
@@ -1825,7 +1856,7 @@ function renderElements(m) {
     elementField(size,'Примечание об основании или точке',f,'note',() => save(),false,'Например, вывод существующий');
     if (f.type !== 'note') {
       const options = f.type === 'sewer' ? ['pipe'] : f.type === 'floorFinish' ? ['tile','laminate'] : ['paint','tile','plaster'];
-      elementChoice(finish,'Отделка или монтаж',f,'finish',[['','Только зафиксировать на замере'],...options.map(k => [k, FINISHES[k]])],() => { f.edits={}; update(true); });
+      elementChoice(finish,'Отделка или монтаж',f,'finish',[['','Только зафиксировать на замере'],...options.map(k => [k, FINISHES[k]])],() => { f.edits={}; f.extraMaterials=[];update(true); });
       finish.appendChild(el('p','measure-note','Для ведомости достаточно размеров. Чтобы рассчитать цену, выберите отделку или монтаж, проверьте работы и материалы ниже и нажмите «Подтвердить строки для сметы».'));
       const presets = (S.elementPresets || []).filter(p => p.type === f.type);
       if (presets.length) {
@@ -1833,7 +1864,7 @@ function renderElements(m) {
         elementChoice(finish,'Комплект компании',picker,'key',[['','Выбрать сохранённый материал и работы'],...presets.map(p=>[p.id,p.name])],() => {
           const preset = presets.find(p=>p.id===picker.key);
           if (!preset) return;
-          f.finish=preset.finish; f.reserve=preset.reserve; f.edits=JSON.parse(JSON.stringify(preset.edits));
+          f.finish=preset.finish; f.reserve=preset.reserve;f.extraMaterials=cloneData(preset.extraMaterials || []); f.edits=JSON.parse(JSON.stringify(preset.edits));
           update(true);
         });
       }
@@ -1868,7 +1899,20 @@ function renderElements(m) {
           };
           if (r.kind === 'material') {
             elementField(grid,'Марка / наименование',edit,'name',changed,false,r.name);
-            if (r.unit !== 'шт') elementField(grid,'Расход на 1 ' + (f.type === 'sewer' ? 'м' : 'м²'),edit,'factor',changed,true,String(r.factor));
+            const liquid=['primer','paintMat'].includes(r.key);
+            if (liquid) {
+              const coats=r.key==='paintMat'?2:1;
+              const perCoat=edit.layers ? edit.factor : edit.factor ? optionalNumber(edit.factor)/coats : '';
+              const settings={layers:edit.layers ?? String(coats),factor:perCoat};
+              const changeCoats=()=>{edit.layers=settings.layers || String(coats);edit.factor=settings.factor;changed();};
+              elementField(grid,'Количество слоёв',settings,'layers',changeCoats,true,String(coats));
+              elementField(grid,'Расход на слой, л/м²',settings,'factor',changeCoats,true,String(r.factor/coats));
+            }
+            if (['mix','filler','glue'].includes(r.key) || (r.key.startsWith('extra') && r.unit==='кг')) {
+              elementField(grid,'При какой толщине указана норма, мм',edit,'referenceThickness',changed,true,'По упаковке');
+              elementField(grid,'Толщина на объекте, мм',edit,'thickness',changed,true,'По замеру');
+            }
+            if (!liquid && r.unit !== 'шт') elementField(grid,'Расход по упаковке на 1 ' + (f.type === 'sewer' ? 'м' : 'м²'),edit,'factor',changed,true,String(r.factor));
           }
           const qty = elementField(grid,'Количество, ' + r.unit,edit,'qty',changed,true,String(r.autoQty));
           elementField(grid,'Цена за ' + r.unit + ', ₽',edit,'price',changed,true,r.defaultPrice == null ? 'Введите цену' : String(r.defaultPrice));
@@ -1894,6 +1938,17 @@ function renderElements(m) {
       body.append(preview,finish,rows,message,apply,notes);
     } else body.append(size,faces,preview,finish,rows,message,apply);
     if (f.finish) {
+      const addBox=el('details');addBox.append(el('summary',null,'Добавить свой материал в комплект'));
+      const entry={name:'',unit:'кг'}, fields=el('div','measure-grid');
+      elementField(fields,'Материал или марка',entry,'name',()=>{},false,'Название из вашего прайса');
+      elementChoice(fields,'Единица цены и расхода',entry,'unit',['кг','л','м²','м','шт'].map(u=>[u,u]),()=>{});
+      addBox.append(fields);
+      dealButton(addBox,'Добавить материал',()=>{
+        if(!entry.name.trim()){toast('Введите название материала');return;}
+        (f.extraMaterials ||= []).push({key:'extra'+uid(),name:entry.name.trim(),unit:entry.unit});
+        update(true);
+      });
+      body.append(addBox);
       const presetBox = el('details'); presetBox.appendChild(el('summary',null,'Сохранить комплект для следующих замеров'));
       const form=el('div','measure-line'), label=el('label',null,'Название комплекта'), input=el('input'), button=el('button','btn','Сохранить комплект');
       input.placeholder='Например, плитка заказчика'; label.appendChild(input); button.type='button';
@@ -1904,7 +1959,7 @@ function renderElements(m) {
         for (const line of Object.values(edits)) delete line.qty;
         const presets=S.elementPresets ||= [];
         const prior=presets.find(i=>i.name===name && i.type===f.type);
-        const preset={id:prior?.id || uid(),name,type:f.type,finish:f.finish,reserve:f.reserve,edits};
+        const preset={id:prior?.id || uid(),name,type:f.type,finish:f.finish,reserve:f.reserve,edits,extraMaterials:cloneData(f.extraMaterials || [])};
         if(prior) Object.assign(prior,preset); else presets.push(preset);
         save(); renderElements(m); toast('Комплект сохранён без размеров объекта');
       };
@@ -2418,7 +2473,7 @@ function jumpTo(it) {
 
 /* ================= КП ================= */
 
-const KP_FIELDS = ['company', 'num', 'client', 'object', 'note', 'phone', 'mail', 'manager', 'details'];
+const KP_FIELDS = ['company', 'num', 'client', 'object', 'note', 'phone', 'mail', 'manager', 'details','benefits'];
 const kpEl = id => document.getElementById(id);
 const kpInputId = f => 'kp' + f.charAt(0).toUpperCase() + f.slice(1);
 const DATE_FMT = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2429,6 +2484,10 @@ function kpDefaultNum() {
 
 function openKP() {
   if (!readyForEstimate()) return;
+  if (S.offers) {
+    const other=1-S.offers.active, alt=offerSummaries()[other];
+    if (alt.pending || alt.total<=0) {toast('Проверьте строки и сумму второго варианта: '+(S.offers.names[other] || 'Вариант '+(other+1)));byId('offerPanel').open=true;byId('offerPanel').scrollIntoView();return;}
+  }
   if (calc().grand <= 0) { toast('Добавьте работы или материалы в смету'); return; }
   if (!S.kp.num) S.kp.num = S.curNum || genNum();
   const cl = [S.proj.clientName, S.proj.phone].filter(Boolean).join(', ');
@@ -2454,6 +2513,7 @@ function closeKP() {
 
 function renderKPBody() {
   const c = calc();
+  renderOfferComparison();
   kpEl('kpTotal').textContent = fmt(c.grand);
 
   // таймлайн
@@ -2550,6 +2610,12 @@ function kpText() {
   if (S.kp.client) L.push('Для: ' + S.kp.client);
   if (S.kp.object) L.push('Объект: ' + S.kp.object);
   L.push('');
+  if (S.kp.benefits?.trim()) L.push('Почему выбирают нас',S.kp.benefits,'');
+  if (S.offers) {
+    const both=offerSummaries();
+    both.forEach((v,i)=>L.push(S.offers.names[i] || 'Вариант '+(i+1),offerDescription(v,both[1-i]),''));
+    L.push('Подробная смета — '+(S.offers.names[S.offers.active] || 'вариант '+(S.offers.active+1)));
+  }
   L.push(estimateText(S.kp));
   L.push(`Оплата: аванс ${S.pct.adv}% этапа, остаток по акту. Предложение действительно 14 дней.`);
   if (S.kp.note) { L.push(''); L.push('Комментарий: ' + S.kp.note); }
@@ -2930,9 +2996,8 @@ function updateCurNum() {
 }
 
 function saveSmeta() {
-  if (!readyForEstimate()) return;
-  const c = calc();
-  if (c.works <= 0 && !c.materials.length) { toast('Смета пустая — нечего сохранять'); return; }
+  if (!hasProject()) {toast('Сначала добавьте объект или помещение');return;}
+  const c=calc();
   const num = genNum();
   const arc = loadArc();
   arc.unshift({
@@ -2940,7 +3005,7 @@ function saveSmeta() {
     client: S.proj.clientName, phone: S.proj.phone,
     object: S.proj.name, address: addressString(),
     total: Math.round(c.grand), days: c.totalDays, sentTo: '',
-    data: JSON.parse(JSON.stringify({ q: S.q, priceOv: S.priceOv, custom: S.custom, rooms: S.rooms, crew: S.crew, daysOv: S.daysOv, pct: S.pct, proj: S.proj, kp: S.kp })),
+    data: cloneData(projectData()),
   });
   if (!saveArc(arc)) return;
   S.curNum = num; S.kp.num = num;
@@ -2953,10 +3018,13 @@ function companyDetails() {
 }
 function openSmeta(entry) {
   const company = companyDetails();
-  Object.assign(S, JSON.parse(JSON.stringify(entry.data)));
+  if (!stashDeskDraft()) return;
+  delete S.offers;delete S.deskId;
+  Object.assign(S, cloneData(entry.data));
+  delete S.deskId;
   S.kp = Object.assign(company, entry.data.kp || {});
-  S.roomDraft = ''; S.workDrafts = {}; S.surveyOpen = false;
-  S.room = 'all';
+  S.roomDraft=entry.data.roomDraft || '';S.workDrafts=entry.data.workDrafts || {};S.surveyOpen=!!entry.data.surveyOpen;
+  S.room=entry.data.room || 'all'; if(entry.data.measureUnit) S.ui.measureUnit=entry.data.measureUnit;
   S.curNum = entry.num; S.kp.num = entry.num;
   save();
   bindProjFields();
@@ -2967,6 +3035,7 @@ function openSmeta(entry) {
   renderTabs(); renderRooms(); renderSections();
   updateCurNum();
   document.getElementById('arcModal').classList.remove('show');
+  resetWorkflowView();drawOfferControls();
   toast('Открыта смета № ' + entry.num);
 }
 
@@ -3009,7 +3078,7 @@ function dealButton(box,label,action) {
   const b=el('button','btn',label); b.type='button'; b.onclick=action; box.appendChild(b); return b;
 }
 function frozenQuoteText() {
-  return estimateText(S.kp) + (S.kp.note ? '\n\nСогласовано отдельно: ' + S.kp.note : '');
+  return (S.offers ? (S.offers.names[S.offers.active] || 'Вариант '+(S.offers.active+1))+'\n' : '') + estimateText(S.kp) + (S.kp.note ? '\n\nСогласовано отдельно: ' + S.kp.note : '');
 }
 function showDeal(id) {
   activeDeal=id || '';
@@ -3298,7 +3367,7 @@ function setDraftStatus(message) {
   if (node && node.textContent !== message) node.textContent = message;
 }
 function hasProject(s = S) {
-  return Boolean(s.roomDraft || s.rooms.length || s.custom.length || Object.keys(s.workDrafts || {}).length ||
+  return Boolean(s.offers || s.roomDraft || s.rooms.length || s.custom.length || Object.keys(s.workDrafts || {}).length ||
     Object.values(s.q).some(map => Object.keys(map).length) || Object.values(s.proj).some(Boolean) || s.curNum || s.kp.num || Object.keys(s.priceOv).length);
 }
 function updateRoute() {
@@ -3336,6 +3405,7 @@ function renderRoomReview(c) {
   byId('roomLines').replaceChildren(...(lines.length ? lines : [el('p',null,'Замер готов. Выберите работу или комплект для включения в смету.')]));
 }
 function renderBrand() {
+  byId('benefitsText').textContent=S.kp.benefits || '';byId('benefitsBox').hidden=!byId('benefitsText').textContent.trim();
   const logo = byId('brandLogo'), details = byId('printedDetails');
   logo.hidden = !S.kp.logo; byId('removeLogo').hidden = !S.kp.logo;
   if (S.kp.logo) logo.src = S.kp.logo; else logo.removeAttribute('src');
@@ -3352,10 +3422,14 @@ async function readBrandImage(file) {
     return canvas.toDataURL('image/png');
   } finally { URL.revokeObjectURL(url); }
 }
-const projectFields = ['proj','rooms','room','roomDraft','surveyOpen','workDrafts','q','priceOv','custom','crew','daysOv','pct','kp','tab','curNum','elementPresets','refUser'];
-function exportProject() {
+const projectFields = ['proj','rooms','room','roomDraft','surveyOpen','workDrafts','q','priceOv','custom','crew','daysOv','pct','kp','tab','curNum','elementPresets','refUser','offers'];
+function projectData() {
   const data=Object.fromEntries(projectFields.filter(k => S[k] !== undefined).map(k => [k,S[k]]));
   data.measureUnit=S.ui.measureUnit || 'mm';
+  return data;
+}
+function exportProject() {
+  const data=projectData();
   const name=(S.proj.name || currentMeasureRoom()?.name || 'Замер').replace(/[\\/:*?"<>|]/g,'-').slice(0,80);
   downloadFile(name + '.stroysmeta.json',JSON.stringify({format:'stroysmeta-project/1',data}),'application/json');
 }
@@ -3382,21 +3456,36 @@ function decodeProject(raw) {
     (p.kp.logo && !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(p.kp.logo)) ||
     (p.elementPresets && !list(p.elementPresets,v=>map(v)&&map(v.edits))) || (p.refUser && !list(p.refUser,v=>map(v)&&typeof v.name==='string')) ||
     (p.workDrafts && !map(p.workDrafts))) fail();
+  const validateExtras=a=>a==null || list(a,x=>map(x)&&safeId(x.key)&&typeof x.name==='string'&&['кг','л','м²','м','шт'].includes(x.unit));
+  for(const r of p.rooms) for(const f of r.measure?.elements || []) if(!validateExtras(f.extraMaterials))fail();
+  if(p.offers!==undefined){
+    const pair=p.offers,other=pair?.other;
+    if(!map(pair) || ![0,1].includes(pair.active) || ![null,0,1].includes(pair.chosen) ||
+       !list(pair.names,n=>typeof n==='string') || pair.names.length!==2 || !map(other) || !map(other.rooms) ||
+       !['q','priceOv','crew','daysOv','pct'].every(k=>map(other[k])) || !Array.isArray(other.custom))fail();
+    for(const r of Object.values(other.rooms)){
+      if(!map(r)||!map(r.links)||!map(r.elements)||!Object.entries(r.links).every(([k,v])=>safeId(k)&&Object.hasOwn(MEASURE_SOURCES,v)))fail();
+      for(const f of Object.values(r.elements)) if(!map(f)||!map(f.edits)||!Object.values(f.edits).every(map)||!validateExtras(f.extraMaterials)||
+        (f.applied && !list(f.applied.rows,row=>map(row)&&['work','material'].includes(row.kind)&&Number.isFinite(row.qty)&&Number.isFinite(row.price))))fail();
+    }
+    const alt={...p,...ownFields(other,estimateKeys)};delete alt.offers;
+    decodeProject(JSON.stringify({format:'stroysmeta-project/1',data:alt}));
+  }
   return p;
 }
 let stagedProject=null;
-function openImportedProject(p) {
+function openImportedProject(p,identity={}) {
   const previous=S;
   const clean=Object.fromEntries(projectFields.filter(k=>p[k]!==undefined).map(k=>[k,p[k]]));
-  S={...clean,ui:{...previous.ui,measureUnit:p.measureUnit}, surveyOpen:p.surveyOpen ?? true};
+  S={...clean,...identity,ui:{...previous.ui,measureUnit:p.measureUnit}, surveyOpen:p.surveyOpen ?? true};
   try {
     bindProjFields(); renderTabs(); renderRooms(); renderSections();
     if(!save()) throw Error('Недостаточно места для нового черновика.');
   } catch(error) {
     S=previous; bindProjFields(); renderTabs(); renderRooms(); renderSections(); throw error;
   }
-  resetWorkflowView(); updateCurNum();
-  if (S.surveyOpen) startSurvey();
+  resetWorkflowView(); drawOfferControls();updateCurNum();
+  if (S.surveyOpen && currentMeasureRoom()) measureEl('Card').open=true;
 }
 function resetWorkflowView(){
   measureEl('RoomName').value=S.roomDraft || '';
@@ -3412,6 +3501,7 @@ function openClearDialog(action) {
 }
 function bindFieldWorkflow() {
   byId('startMeasure').onclick=startSurvey;byId('startCatalog').onclick=startCatalog;
+  byId('rememberBenefits').onclick=()=>{try{localStorage.setItem('stroysmeta_company_benefits',S.kp.benefits || '');toast('Текст сохранён для новых КП');}catch{toast('Не удалось сохранить текст компании');}};
   byId('clearCancel').onclick=()=>byId('clearModal').close();
   const welcome=byId('welcomeModal'), guide=byId('helpModal');
   let lastField=null, returnField=null, returnScroll=0;
@@ -3457,7 +3547,7 @@ function bindFieldWorkflow() {
   byId('cancelImport').onclick=()=>{stagedProject=null;byId('transferConfirm').hidden=true;};
   byId('applyImport').onclick=()=>{
     if(!stagedProject)return;
-    try{openImportedProject(stagedProject);byId('cancelImport').click();byId('transferStatus').textContent='Объект открыт.';}
+    try{if(!stashDeskDraft()) return;openImportedProject(stagedProject);byId('cancelImport').click();byId('transferStatus').textContent='Объект открыт.';}
     catch(error){byId('transferStatus').textContent='Объект не открыт. '+error.message;}
   };
   byId('brandFile').onchange=async e=>{
@@ -3558,9 +3648,312 @@ function appendSignatures(contract,d) {
   contract.append(block);
 }
 
+const cloneData = value => JSON.parse(JSON.stringify(value));
+const estimateKeys = ['q','custom','priceOv','crew','daysOv','pct'];
+const finishKeys = ['finish','reserve','edits','applied','extraMaterials'];
+function ownFields(object, keys) {
+  return Object.fromEntries(keys.filter(key => object[key] !== undefined).map(key => [key,object[key]]));
+}
+function captureEstimate() {
+  const rooms = {};
+  for (const room of S.rooms) {
+    if (!room.measure) continue;
+    const elements = {};
+    for (const item of room.measure.elements || []) elements[item.id] = ownFields(item,finishKeys);
+    rooms[room.id] = {links:room.measure.links,elements};
+  }
+  return cloneData({...ownFields(S,estimateKeys),rooms});
+}
+function restoreEstimate(snapshot) {
+  Object.assign(S,cloneData(ownFields(snapshot,estimateKeys)));
+  const roomIds = new Set(['all',...S.rooms.map(room=>room.id)]);
+  for (const quantities of Object.values(S.q)) {
+    for (const id of Object.keys(quantities)) if (!roomIds.has(id)) delete quantities[id];
+  }
+  for (const room of S.rooms) {
+    const m=room.measure;
+    if (!m) continue;
+    const previous=snapshot.rooms[room.id];
+    m.links=cloneData(previous?.links || {});
+    for (const f of m.elements || []) {
+      Object.assign(f,{finish:'',reserve:'0',edits:{},applied:null,extraMaterials:[]},cloneData(previous?.elements?.[f.id] || {}));
+    }
+    const values=roomGeometry(m).values;
+    if (values) for (const [id,source] of Object.entries(m.links)) (S.q[id] ||= {})[room.id]=values[source];
+  }
+}
+function swapEstimate() {
+  const pair=S.offers, old=captureEstimate();
+  restoreEstimate(pair.other);
+  pair.other=old; pair.active=1-pair.active;
+}
+function redrawEstimate() {
+  renderTabs();renderRooms();renderSections();resetWorkflowView();drawOfferControls();save();
+}
+function drawOfferControls() {
+  const pair=S.offers;
+  byId('firstOffer').hidden=!!pair;
+  byId('pairControls').hidden=!pair;
+  byId('offerBadge').textContent=pair ? 'Открыт: '+(pair.names[pair.active] || 'Вариант '+(pair.active+1)) : '';
+  if (!pair) return;
+  byId('offerName').value=pair.names[pair.active];
+  for (let i=0;i<2;i++) {
+    const b=byId('offer'+i);
+    b.textContent=pair.names[i] || 'Вариант '+(i+1);
+    b.setAttribute('aria-pressed',String(pair.active===i));
+    b.classList.toggle('gold',pair.active===i);
+  }
+}
+function offerSummary() {
+  const c=calc(), rows=[...c.lines,...c.materials];
+  return {total:c.grand,works:c.works,materials:c.mat,days:c.totalDays,
+    rows:rows.map(l=>[l.it.name,fmtN.format(l.qty)+' '+l.it.unit+' × '+fmt(l.p)+' = '+fmt(l.total)].join(' · ')),
+    pending:!!(pendingElement() || incompleteLinkedRoom())};
+}
+function offerSummaries() {
+  const current=S, pair=S.offers;
+  if (!pair) return [];
+  const summaries=[];
+  summaries[pair.active]=offerSummary();
+  try {
+    S=cloneData(current);restoreEstimate(S.offers.other);
+    summaries[1-pair.active]=offerSummary();
+  } finally {S=current;}
+  return summaries;
+}
+function compareLines(summary,other) {
+  const remaining=[...other.rows];
+  return summary.rows.filter(row=>{
+    const i=remaining.indexOf(row);
+    if (i<0) return true;
+    remaining.splice(i,1);
+    return false;
+  });
+}
+function offerDescription(s,other) {
+  return ['Итого '+fmt(s.total),'Работы '+fmt(s.works)+' · материалы '+fmt(s.materials),
+    'Срок '+s.days+' раб. дн.',...compareLines(s,other)].join('\n');
+}
+function renderOfferComparison() {
+  const host=byId('offerComparison'), picker=byId('kpOffer');
+  host.replaceChildren();byId('kpOfferWrap').hidden=host.hidden=!S.offers;
+  if (!S.offers) return;
+  const summaries=offerSummaries();
+  picker.replaceChildren(new Option('Выберите вариант',''));
+  host.append(el('div','kp-h','Два варианта по одному замеру'));
+  const cards=el('div','offer-cards');host.append(cards);
+  summaries.forEach((s,i)=>{
+    const name=S.offers.names[i] || 'Вариант '+(i+1);
+    picker.add(new Option(name,String(i)));
+    const box=el('section','offer-card');box.append(el('strong',null,name),el('p',null,offerDescription(s,summaries[1-i])));
+    cards.append(box);
+  });
+  picker.value=S.offers.chosen===S.offers.active ? String(S.offers.active) : '';
+  host.append(el('p','kp-small','Подробная смета ниже — '+(S.offers.names[S.offers.active] || 'вариант '+(S.offers.active+1))+'.'));
+}
+function bindOffers() {
+  byId('firstOffer').onclick=()=>{
+    S.offers={active:1,chosen:null,names:['Вариант 1','Вариант 2'],other:captureEstimate()};
+    redrawEstimate();byId('offerName').focus();
+  };
+  for(let i=0;i<2;i++) byId('offer'+i).onclick=()=>{
+    if (S.offers.active===i) return;
+    swapEstimate();redrawEstimate();
+  };
+  byId('keepOffer').onclick=e=>armConfirm(e.currentTarget,'Убрать другой вариант?',()=>{delete S.offers;redrawEstimate();});
+  byId('offerName').oninput=e=>{
+    const pair=S.offers;
+    pair.names[pair.active]=e.target.value;byId('offerBadge').textContent='Открыт: '+(e.target.value || 'Вариант '+(pair.active+1));
+    byId('offer'+pair.active).textContent=e.target.value || 'Вариант '+(pair.active+1);save();
+  };
+  byId('kpOffer').onchange=e=>{
+    if (e.target.value==='') {S.offers.chosen=null;save();return;}
+    const index=Number(e.target.value);
+    if (index!==S.offers.active) {swapEstimate();redrawEstimate();}
+    S.offers.chosen=index;renderKPBody();save();
+  };
+}
+
+const deskPrefix='stroysmeta_draft_';
+const deskKeyName='stroysmeta_workshop';
+let deskReady=false, deskTimer, deskBusy=false, deskAgain=false, deskAuth=null, deskWriting=false;
+function readCompanyBenefits() {return localStorage.getItem('stroysmeta_company_benefits') || '';}
+function deskMessage(text) {byId('deskStatus').textContent=text;}
+function readDraft(id) {
+  const raw=localStorage.getItem(deskPrefix+id);
+  return raw ? JSON.parse(raw) : null;
+}
+function drafts() {
+  return Object.keys(localStorage).filter(k=>k.startsWith(deskPrefix)).map(k=>readDraft(k.slice(deskPrefix.length)));
+}
+function writeDraft(doc) {localStorage.setItem(deskPrefix+doc.id,JSON.stringify(doc));}
+function stashDeskDraft() {
+  if (!deskReady || deskWriting || !hasProject()) return true;
+  try {
+    S.deskId ||= 'd'+uid();
+    const data=JSON.stringify(projectData()), old=readDraft(S.deskId);
+    if (old?.data===data) return true;
+    // A newer copy fetched from another device remains available as a separate draft.
+    if (old && old.rev>(S.deskRev || 0)) {S.deskId='d'+uid();S.deskRev=0;}
+    const base=readDraft(S.deskId);
+    writeDraft({id:S.deskId,rev:base?.rev || 0,updated:Date.now(),dirty:uid(),data});
+    localStorage.setItem(LS_KEY,JSON.stringify(S));
+    return true;
+  } catch {deskMessage('Недостаточно места для списка черновиков. Скачайте файл объекта перед переключением.');return false;}
+}
+function scheduleDesk() {
+  if (!deskReady || deskWriting) return;
+  clearTimeout(deskTimer);
+  deskTimer=setTimeout(()=>{if(stashDeskDraft()){renderDeskList();syncDesk();}},650);
+}
+function showDraft(doc) {
+  const p=decodeProject(JSON.stringify({format:'stroysmeta-project/1',data:JSON.parse(doc.data)}));
+  deskWriting=true;
+  try {openImportedProject(p,{deskId:doc.id,deskRev:doc.rev});}
+  finally {deskWriting=false;}
+  renderDeskList();
+}
+function renderDeskList() {
+  const host=byId('deskList');host.replaceChildren();
+  const all=drafts().sort((a,b)=>b.updated-a.updated);
+  for(const d of all) {
+    const p=JSON.parse(d.data);
+    const name=p.proj.name || p.proj.street || p.proj.clientName || p.rooms[0]?.name || 'Объект';
+    const label=name+' · '+new Date(d.updated).toLocaleDateString('ru-RU')+(d.id===S.deskId?' · открыт':'');
+    dealButton(host,label,()=>{if(!stashDeskDraft())return;showDraft(readDraft(d.id));deskMessage('Черновик открыт для редактирования.');});
+  }
+  if(!all.length) host.append(el('p','desk-status','Здесь появится первый сохранённый объект.'));
+}
+function bytes64(bytes) {
+  let binary='';for(let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary);
+}
+function from64(s) {return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function deskKeys(code) {
+  if(!/^[\da-f]{64}$/.test(code)) throw Error('Проверьте ключ мастерской.');
+  const digest=async prefix=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(prefix+code)));
+  const secret=await crypto.subtle.importKey('raw',await digest('project encryption:'),'AES-GCM',false,['encrypt','decrypt']);
+  const auth=Array.from(await digest('workspace access:'),b=>b.toString(16).padStart(2,'0')).join('');
+  return {secret,auth};
+}
+async function sealDraft(key,id,data) {
+  const iv=crypto.getRandomValues(new Uint8Array(12)), aad=new TextEncoder().encode(id);
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,new TextEncoder().encode(data));
+  return bytes64(iv)+'.'+bytes64(new Uint8Array(cipher));
+}
+async function unsealDraft(key,id,data) {
+  const [iv,cipher]=data.split('.');
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(iv),additionalData:new TextEncoder().encode(id)},key,from64(cipher));
+  const payload=new TextDecoder().decode(plain);
+  decodeProject('{"format":"stroysmeta-project/1","data":'+payload+'}');
+  return payload;
+}
+async function deskRequest(auth,op,id='',body) {
+  const response=await fetch('./stroysmeta-sync.php?op='+op+'&id='+encodeURIComponent(id),{
+    method:body?'POST':'GET',cache:'no-store',credentials:'omit',
+    headers:{'X-Workshop-Key':auth,...(body?{'Content-Type':'application/json'}:{})},
+    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});
+  if(response.status===409)return {conflict:true};
+  if(response.status===404)throw Error('Мастерская не найдена. Проверьте ключ и адрес сайта.');
+  if(!response.ok)throw Error(response.status===507?'На сервере закончилось место. Черновики остаются на устройстве.':'Сервер временно недоступен. Черновики остаются на устройстве.');
+  const value=await response.json();
+  if(!value.ok)throw Error('Сервер не подтвердил сохранение.');
+  return value;
+}
+async function syncDesk() {
+  if (!deskAuth) return;
+  if (!navigator.onLine){deskMessage('Без связи. Черновики сохраняются здесь и отправятся при подключении.');return;}
+  if (deskBusy){deskAgain=true;return;}
+  const keys=deskAuth;deskBusy=true;
+  try {
+    for(const d of drafts().filter(d=>d.dirty)) {
+      const cipher=await sealDraft(keys.secret,d.id,d.data);
+      const result=await deskRequest(keys.auth,'put',d.id,{rev:d.rev,change:d.dirty,cipher});
+      if(!stashDeskDraft())return;
+      const latest=readDraft(d.id);
+      if(result.conflict) {
+        const fork={...latest,id:'d'+uid(),dirty:uid(),rev:0};
+        const data=JSON.parse(fork.data);data.proj.name=(data.proj.name || 'Объект')+' · параллельная правка';
+        fork.data=JSON.stringify(data);writeDraft(fork);
+        if(S.deskId===d.id) showDraft(fork);
+        localStorage.removeItem(deskPrefix+d.id);
+        deskAgain=true;continue;
+      }
+      if(latest){
+        latest.rev=result.rev;
+        if(latest.dirty===d.dirty)latest.dirty='';
+        writeDraft(latest);
+        if(S.deskId===d.id){S.deskRev=result.rev;localStorage.setItem(LS_KEY,JSON.stringify(S));}
+      }
+    }
+    const {files}=await deskRequest(keys.auth,'list');
+    for(const remote of files) {
+      const id=remote.id,previous=readDraft(id);
+      if(previous?.dirty || (previous && previous.rev>=remote.rev))continue;
+      const result=await deskRequest(keys.auth,'get',id);
+      const data=await unsealDraft(keys.secret,id,result.cipher);
+      if(!stashDeskDraft())return;
+      if(readDraft(id)?.dirty){deskAgain=true;continue;}
+      const doc={id,data,rev:result.rev,updated:result.updated,dirty:''};
+      // Keep the editor untouched while a field is active. The saved revision can be opened from the list.
+      if(S.deskId===id && (document.activeElement?.matches('input,textarea,select') || document.body.classList.contains('kp-open'))) {
+        deskMessage('Есть обновление из офиса. Закончите ввод, чтобы открыть его.');continue;
+      }
+      writeDraft(doc);
+      if(S.deskId===id)showDraft(doc);
+    }
+    renderDeskList();deskMessage('Мастерская подключена. Последняя проверка '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'.');
+  } catch(error){deskMessage(error instanceof TypeError || error instanceof SyntaxError ? 'Сервер синхронизации недоступен. Черновики остаются на устройстве.' : error.message);}
+  finally{deskBusy=false;if(deskAgain){deskAgain=false;setTimeout(syncDesk,900);}}
+}
+async function linkDesk(create) {
+  byId('deskCreate').disabled=byId('deskConnect').disabled=true;
+  try {
+    const code=create?Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join(''):byId('deskKey').value.trim().toLowerCase();
+    const keys=await deskKeys(code);
+    await deskRequest(keys.auth,create?'create':'list','',create?{}:undefined);
+    localStorage.setItem(deskKeyName,code);deskAuth=keys;showDeskConnection();
+    byId('deskKey').value='';
+    if(create)byId('deskReveal').click();
+    stashDeskDraft();await syncDesk();
+  } catch(e){deskMessage(e instanceof SyntaxError || e instanceof TypeError?'Не удалось подключиться к мастерской. Проверьте соединение.':e.message);}
+  finally{byId('deskCreate').disabled=byId('deskConnect').disabled=false;}
+}
+function showDeskConnection() {
+  byId('deskCreate').hidden=byId('deskJoin').hidden=!!deskAuth;
+  byId('deskReveal').hidden=!deskAuth;
+}
+function bindDesk() {
+  byId('deskNew').onclick=()=>{
+    if(!stashDeskDraft())return;
+    const benefits=readCompanyBenefits(), brand=companyDetails();
+    openImportedProject({proj:{name:'',clientName:'',phone:'',city:'',street:'',house:'',flat:''},rooms:[],room:'all',q:{},custom:[],priceOv:{},
+      daysOv:{1:0,2:0,3:0},crew:{1:2,2:2,3:2},pct:{mat:50,trans:3,over:6,disc:0,adv:70},tab:'dem',kp:{...brand,benefits},elementPresets:S.elementPresets||[],refUser:S.refUser||[],measureUnit:S.ui.measureUnit||'mm',surveyOpen:false});
+    byId('projectFields').open=true;byId('projName').focus();deskMessage('Предыдущий объект сохранён. Введите название нового.');
+  };
+  byId('deskCreate').onclick=()=>linkDesk(true);byId('deskConnect').onclick=()=>linkDesk(false);
+  byId('deskRefresh').onclick=()=>{stashDeskDraft();renderDeskList();syncDesk();};
+  byId('deskReveal').onclick=()=>{byId('deskCode').value=localStorage.getItem(deskKeyName)||'';byId('deskSecret').hidden=false;};
+  byId('deskHide').onclick=()=>{byId('deskCode').value='';byId('deskSecret').hidden=true;};
+  byId('deskCopy').onclick=()=>copyText(byId('deskCode').value,'Ключ скопирован');
+}
+async function startDesk() {
+  deskReady=true;stashDeskDraft();renderDeskList();
+  window.addEventListener('pagehide',stashDeskDraft);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stashDeskDraft();else{stashDeskDraft();syncDesk();}});
+  window.addEventListener('online',()=>{stashDeskDraft();syncDesk();});
+  window.addEventListener('offline',()=>{if(deskAuth)syncDesk();});
+  try {
+    const code=localStorage.getItem(deskKeyName);
+    if(code){deskAuth=await deskKeys(code);showDeskConnection();await syncDesk();}
+    else deskMessage('Черновики сохраняются на этом устройстве.');
+  } catch(e){deskMessage('Не удалось открыть мастерскую. Локальные замеры доступны.');}
+  setInterval(()=>{if(!document.hidden && deskAuth && !deskBusy && stashDeskDraft())syncDesk();},30000);
+}
+
 function init() {
   load();
-  bindMeasure();
+  bindOffers();bindDesk();bindMeasure();
 
   bindProjFields();
   const projMap = { projName: 'name', pClientName: 'clientName', pPhone: 'phone', pCity: 'city', pStreet: 'street', pHouse: 'house', pFlat: 'flat' };
@@ -3666,6 +4059,7 @@ function init() {
 
   document.getElementById('dockMeasure').onclick = startSurvey;
   document.getElementById('kpDeal').onclick = () => {
+    if (S.offers && S.offers.chosen!==S.offers.active) {toast('Выберите согласованный вариант для договора');byId('kpOffer').focus();return;}
     if (!S.kp.num?.trim()) { toast('Укажите номер КП');return; }
     const existing=readDeals().find(d=>d.num===S.kp.num);
     if (existing && (existing.quote!==frozenQuoteText() || existing.company!==S.kp.company)) {
@@ -3689,7 +4083,7 @@ function init() {
   KP_FIELDS.forEach(f => {
     kpEl(kpInputId(f)).addEventListener('input', e => {
       S.kp[f] = e.target.value;
-      if (f === 'details') renderBrand();
+      if (f === 'details' || f === 'benefits') renderBrand();
       if (f === 'num' || f === 'company') document.title = 'КП ' + (S.kp.company || 'СТРОЙСМЕТА') + ' № ' + (S.kp.num || '');
       save();
     });
@@ -3718,7 +4112,7 @@ function init() {
     const keepKp = companyDetails(), keepUi = S.ui, keepRef = S.refUser, keepPresets = S.elementPresets;
     // One write replaces the current draft; the archive and deals use separate storage.
     S = { tab: 'dem', room: 'all', rooms: [], q: {}, priceOv: {}, custom: [], crew: { 1: 2, 2: 2, 3: 2 }, daysOv: { 1: 0, 2: 0, 3: 0 }, pct: { mat: 50, trans: 3, over: 6, disc: 0, adv: 70 }, proj: { name: '', clientName: '', phone: '', city: '', street: '', house: '', flat: '' }, kp: keepKp, ui: keepUi, elementPresets: keepPresets, curNum: '', refUser: keepRef };
-    save();
+    S.kp.benefits=readCompanyBenefits();drawOfferControls();save();
     bindProjFields(); updateCurNum();
     ['pMat', 'pTrans', 'pOver', 'pDisc', 'pAdv'].forEach((id, i) => { document.getElementById(id).value = [50, 3, 6, 0, 70][i]; });
     renderTabs(); renderRooms(); renderSections();
@@ -3727,7 +4121,7 @@ function init() {
   });
 
   recalc();
-  restoreFieldWorkflow();
+  restoreFieldWorkflow();drawOfferControls();startDesk();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

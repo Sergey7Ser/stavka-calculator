@@ -1,5 +1,5 @@
 // Cache only the public calculator document; project and client data stay in the page's local storage.
-const CACHE = 'stroysmeta-field-20261201-1';
+const CACHE = 'stroysmeta-field-20261201-2';
 const base = new URL('./', self.location.href);
 const assets = new Set(['stroysmeta.webmanifest','stroysmeta-192.png','stroysmeta-512.png'].map(name=>new URL(name,base).href));
 const primaryHost = ['calculiator-stroika.ru','www.calculiator-stroika.ru'].includes(base.hostname);
@@ -14,7 +14,7 @@ function pageKey(url) {
 }
 async function cachePage(cache, key, response) {
   if (response.ok && (response.headers.get('Content-Type') || '').includes('text/html') &&
-      (await response.clone().text()).includes('data-release="2026-12-field-1"')) {
+      (await response.clone().text()).includes('data-release="2026-12-company-2"')) {
     await cache.put(key, response.clone());
     if(primaryHost) {
       for(const alias of [base.href,new URL('index.html',base).href]) if(alias!==key) await cache.put(alias,response.clone());
