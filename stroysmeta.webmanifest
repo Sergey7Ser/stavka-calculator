@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "СтройСмета — обмер и коммерческое предложение",
+  "short_name": "СтройСмета",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14181d",
+  "theme_color": "#14181d",
+  "icons": [
+    {
+      "src": "./stroysmeta-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./stroysmeta-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

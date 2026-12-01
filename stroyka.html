@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-release="2026-12-field-1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -471,6 +471,63 @@
     .kp-ben, .kp-stages tr, .kp-terms li, .kp-line { break-inside: avoid; }
     .kp-h { break-after: avoid; }
   }
+[hidden] {display:none !important}
+.workflow-head,.room-next {border:1px solid var(--line-strong);border-radius:12px;background:var(--card);padding:14px 16px;margin:10px 0}
+.workflow-head,.catalog-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.workflow-head small {display:block;color:var(--ink-2);font-size:13px}
+.route-buttons,.brand-controls-body {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.catalog-title h2,.workflow-dialog h2 {margin:0;font-size:1.2rem}
+.catalog-title {margin:16px 0 8px}
+.guide-link {background:transparent;border:0;color:var(--orange-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font:600 14px var(--sans);padding:6px;min-height:44px}
+#projectFields .proj {padding:0 14px 14px;margin:0}
+#transferCard p,.workflow-dialog p,.workflow-dialog li {line-height:1.5;font-size:15px}
+.workflow-dialog {background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;width:min(540px,calc(100% - 20px));max-height:88dvh;padding:18px}
+.workflow-dialog::backdrop {background:rgba(8,10,13,.77)}
+.workflow-dialog ol {padding-left:22px}.workflow-dialog li + li {margin-top:7px}
+#helpModal[open] {display:flex;flex-direction:column;overflow:hidden}
+#helpModal header {margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.guide-content {overflow:auto;overscroll-behavior:contain}
+.guide-content summary,#roomReview summary,.brand-controls summary {cursor:pointer;padding:10px 2px;min-height:44px;font-weight:700}
+.guide-content details + details,#roomReview {border-top:1px solid var(--line);margin-top:8px}
+.btn,.hbtn {min-height:40px}
+:focus-visible {outline:2px solid var(--orange-soft);outline-offset:2px}
+.brand-controls {max-width:860px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.brand-controls-body {align-items:end;padding:0 0 10px}.brand-controls label {display:grid;gap:4px;flex:1 1 200px;min-width:0}.brand-controls input,.brand-controls textarea {width:100%;max-width:100%;font:inherit}
+#brandLogo,.contract-logo {max-width:130px;max-height:65px;object-fit:contain}
+#printedDetails {white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #ddd;margin-top:16px;padding-top:8px;font-size:13px}
+#roomLines p {margin:5px 0;font-size:14px}.sign-pad {display:block;width:100%;max-width:460px;height:140px;background:white;border:1px solid #77818b;border-radius:6px;touch-action:none}
+.sign-print {break-inside:avoid}.sign-print img {display:block;width:200px;max-height:85px;object-fit:contain}
+#transferStatus:empty {display:none}.toast {white-space:normal;text-align:center;width:max-content;max-width:94vw;z-index:100}
+.dock-in {padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:680px){
+  .workflow-head>div,.workflow-head .route-buttons {width:100%}
+  .route-buttons .btn {white-space:normal;flex:1 1 140px;min-height:44px}
+  .hdr-btns {justify-content:flex-start}.hbtn,.btn {min-height:44px}
+  .modal {padding:6px}.modal-card {max-height:94dvh;max-width:100%}
+  .kp-sheet,.card-body,.kp-foot .cell {min-width:0}.kp-foot {flex-wrap:wrap}
+  .kp-stages .r {white-space:normal}.kp-stages td,.kp-stages th {padding:6px 3px;overflow-wrap:anywhere}
+  .dock-in {gap:6px}.dock .btn {font-size:13px;padding:8px 10px;white-space:normal}.dock .guide-link {font-size:13px}
+}
+@media(max-width:520px){
+  .row,.row[style] {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;gap:4px 8px;padding:9px 0 12px}
+  .thead {display:none}.row .nm {grid-column:1/-1;font-weight:650}
+  .row input {width:100%;min-height:42px}.row .del {grid-column:3;justify-self:end}
+  .row .sum {white-space:normal;overflow-wrap:anywhere}
+  .row .field-caption {font-size:11px;color:var(--ink-2);align-self:end}
+  .stage-line,.time-head {grid-template-columns:minmax(58px,1fr) 49px 53px 73px;gap:3px}
+  .cf-sum {flex-wrap:wrap}.measure-opening .measure-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+  .kp-bar .btn {flex:1 1 40%;white-space:normal}.kp-co {min-width:0 !important}
+  .arc-row,.ref-row,.est-line {overflow-wrap:anywhere}.est-line .v {white-space:normal}
+}
+@media(min-width:521px){.field-caption {display:none}}
+@media print {.brand-controls,dialog {display:none !important} .kp-stages td,.kp-stages th {overflow-wrap:normal}.sign-print{break-inside:avoid}}
+
+@media print {
+  .kp-sheet input::placeholder,.kp-sheet textarea::placeholder {color:transparent}
+  .kp-foot .cell:has(input:placeholder-shown),.kp-foot:not(:has(input:not(:placeholder-shown))) {display:none}
+  .kp-sheet .kp-comment:has(textarea:placeholder-shown){display:none}
+  #printedDetails {break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -483,9 +540,9 @@
       <div class="curnum" id="curNum"></div>
     </div>
     <div class="hdr-btns">
-      <button class="hbtn" id="btnRef" type="button">📚 Справочник</button>
+      <button class="hbtn" id="btnRef" type="button">Прайс работ</button>
       <button class="hbtn" id="btnArc" type="button">🗂 Сметы и сделки</button>
-      <button class="hbtn" id="btnHelp" type="button" title="Как пользоваться">❓</button>
+      <button class="hbtn" id="btnHelp" type="button" data-guide="guideStart" aria-haspopup="dialog">? Инструкция</button>
       <button class="hbtn" id="btnTheme" type="button">🎨</button>
       <div class="theme-panel" id="themePanel">
         <div class="tp-l">Тема оформления</div>
@@ -496,7 +553,8 @@
     </div>
   </header>
 
-  <div class="proj">
+  <div class="workflow-head"><div><b id="routeTitle">Работа на объекте</b><small id="draftState" role="status">Новый черновик</small></div><div class="route-buttons"><button type="button" class="btn gold" id="startMeasure">Начать замер</button><button type="button" class="btn" id="startCatalog">Есть готовые объёмы</button></div></div>
+  <details id="projectFields" class="card"><summary><span class="sec-title">Объект и клиент</span><span class="sec-badge">Для КП</span></summary><div class="proj">
     <input id="projName" type="text" placeholder="Название объекта: дом / квартира / ЖК (попадёт в КП)">
     <div class="p2">
       <input id="pClientName" type="text" placeholder="Имя клиента">
@@ -510,9 +568,16 @@
     </div>
   </div>
 
+  </details>
+  <details id="transferCard" class="card"><summary><span class="sec-title">Без интернета и перенос на ноутбук</span></summary><div class="card-body">
+    <div id="installBlock" hidden><button id="installApp" class="btn" type="button">Добавить на главный экран</button><p id="installHint" role="status" hidden></p></div><p id="offlineState" role="status">Проверяем готовность к работе без сети…</p><p>Перед выездом откройте калькулятор с интернетом. На другом устройстве откройте калькулятор, выберите файл объекта и продолжите с той же комнаты. В файле будут замеры, черновик сметы и оформление КП.</p>
+    <div class="route-buttons"><button type="button" class="btn" id="exportProject">Скачать файл объекта</button><button type="button" class="btn" id="importProject">Открыть файл объекта</button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
+    <div id="transferConfirm" hidden><p id="importSummary"></p><button class="btn" type="button" id="cancelImport">Отмена</button> <button class="btn gold" type="button" id="applyImport">Открыть объект</button></div>
+    <p id="transferStatus" role="status"></p></div></details>
   <details class="card" id="measureCard">
     <summary><span class="chev">▶</span><span class="sec-title">Обмер помещений</span><span class="sec-badge" id="measureBadge">Открыть</span></summary>
     <div class="measure-body">
+      <button class="guide-link" type="button" data-guide="guideRoom">Как замерить комнату?</button>
       <div class="measure-line">
         <label>Размеры при обмере<select id="measureInputUnit" aria-describedby="measureUnitHint">
           <option value="mm">Миллиметры (мм)</option><option value="cm">Сантиметры (см)</option>
@@ -546,6 +611,15 @@
           <label><span>Периметр, <span data-length-unit>мм</span></span><input id="measurePerimeter" data-dimension="perimeter" inputmode="decimal"></label>
           <label><span>Высота стен, <span data-length-unit>мм</span></span><input id="measureHeight" data-dimension="height" inputmode="decimal"></label>
         </div>
+        <h3>Объёмы помещения</h3>
+        <p class="measure-note">Потолок считаем плоским, высоту стен — одинаковой по всему периметру. Из стен вычитаются окна и двери, из длины плинтуса — ширина дверей.</p>
+        <p id="measureStatus" class="measure-alert" role="status"></p>
+        <dl id="measureMetrics" class="measure-metrics"></dl>
+        <section class="room-next" id="roomNext" hidden><h3 id="roomNextTitle"></h3>
+          <p class="measure-note">Для всей площади пола выберите способ расчёта.</p>
+          <div class="route-buttons"><button type="button" class="btn" id="floorLabor">Добавить только работу</button><button type="button" class="btn gold" id="floorKit">Подобрать работу и материалы</button></div>
+          <details id="roomReview"><summary>Проверить строки помещения</summary><div id="roomLines"></div></details>
+        </section>
         <h3>Двери и окна</h3>
         <p class="measure-note">Для каждого проёма укажите ширину и высоту. Площадь проёмов вычтется из стен, ширина дверей — из длины плинтуса.</p>
         <div id="measureOpenings"></div>
@@ -558,11 +632,7 @@
           <button type="button" class="btn" id="elementAdd">+ Добавить элемент</button></div>
         <p id="elementTypeHint" class="measure-note"></p>
         <div id="elementList"></div>
-        <h3>Объёмы помещения</h3>
-        <p class="measure-note">Потолок считаем плоским, высоту стен — одинаковой по всему периметру. Из стен вычитаются окна и двери, из длины плинтуса — ширина дверей.</p>
-        <p id="measureStatus" class="measure-alert" role="status"></p>
-        <dl id="measureMetrics" class="measure-metrics"></dl>
-        <h3>Работы по обмеру</h3>
+        <h3 id="workHeading">Работы по обмеру</h3>
         <details class="measure-help"><summary>Что делает кнопка «В смету»?</summary>
           <p>Выберите объём и работу. Например, «Пол» и «Укладка ламината» перенесут площадь пола в строку работы. Для расчёта вместе с подложкой и ламинатом добавьте элемент «Отделка пола» выше и выберите покрытие. Используйте один способ для одной и той же работы.</p></details>
         <div class="measure-line">
@@ -576,7 +646,7 @@
     </div>
   </details>
 
-  <div class="tabs" id="tabs"></div>
+  <div class="catalog-title"><h2>Каталог работ</h2><button type="button" class="guide-link" data-guide="guideEstimate">Как внести объёмы?</button></div><div class="tabs" id="tabs"></div>
 
   <div class="toolbar">
     <div class="searchwrap">
@@ -618,13 +688,13 @@
       <div id="estBody"></div>
       <div class="est-actions">
         <button class="btn gold" id="btnKP" type="button">Коммерческое предложение →</button>
-        <button class="btn" id="btnSave" type="button">💾 Сохранить смету</button>
+        <button class="btn" id="btnSave" type="button">Сохранить версию в архив</button>
         <button class="btn" id="btnCopy" type="button">Копировать смету</button>
         <button class="btn" id="btnCmp" type="button">⚖ Сравнить с конкурентом</button>
         <button class="btn" id="btnJson" type="button">⬇ JSON (для CRM)</button>
         <button class="btn" id="btnCsv" type="button">⬇ CSV (Excel)</button>
         <button class="btn ghost" id="btnResetPrices" type="button">Сбросить цены</button>
-        <button class="btn ghost" id="btnResetAll" type="button">Очистить расчёт</button>
+        <button class="btn ghost" id="btnResetAll" type="button">Очистить текущий объект</button>
       </div>
     </div>
   </details>
@@ -639,6 +709,7 @@
       <div class="tot" id="dockTotal">0 ₽</div>
       <div class="term" id="dockTerm"></div>
     </div>
+    <button class="guide-link" type="button" id="dockHelp" data-guide="guideStart" aria-label="Инструкция">? Инструкция</button>
     <button class="btn gold" id="dockMeasure" type="button">Начать обмер →</button>
     <button class="btn gold" id="btnKPdock" hidden type="button">Создать КП →</button>
   </div>
@@ -652,8 +723,9 @@
     <button class="btn" id="kpShare" type="button">Поделиться</button>
     <button class="btn gold" id="kpDeal" type="button">К договору и предоплате →</button>
   </div>
+  <details class="brand-controls" id="brandControls"><summary>Логотип и реквизиты исполнителя</summary><div class="brand-controls-body"><label>Логотип PNG или JPEG<input id="brandFile" type="file" accept="image/png,image/jpeg"></label><button type="button" class="btn" id="removeLogo" hidden>Убрать логотип</button><label>Реквизиты для КП и договора<textarea id="kpDetails" rows="3" placeholder="Название, ИНН, банковские реквизиты"></textarea></label></div></details>
   <div class="kp-sheet">
-    <div class="kp-head">
+    <div class="kp-head"><img id="brandLogo" alt="Логотип исполнителя" hidden>
       <div class="kp-co" style="flex:1; min-width: 220px;">
         <input id="kpCompany" type="text" placeholder="НАЗВАНИЕ ВАШЕЙ КОМПАНИИ">
         <div class="kp-tag">строительство · отделка · ремонт под ключ</div>
@@ -702,6 +774,7 @@
       </ul>
     </div>
 
+    <div id="printedDetails" hidden></div>
     <div class="kp-foot">
       <div class="cell"><div class="l">Телефон</div><input id="kpPhone" type="text" placeholder="+7 ___ ___-__-__"></div>
       <div class="cell"><div class="l">Сайт / e-mail</div><input id="kpMail" type="text" placeholder="сайт · почта"></div>
@@ -710,58 +783,29 @@
   </div>
 </div>
 <!-- ИНСТРУКЦИЯ (встроена, без отдельного файла) -->
-<div class="modal" id="helpModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div class="t">Как пользоваться СТРОЙСМЕТОЙ</div>
-      <button class="x" id="helpClose" type="button">✕</button>
-    </div>
-    <div class="modal-body help-body">
-      <p class="hp-sub">Смета → сроки → коммерческое предложение в PDF. Всё с телефона, за 10 минут.</p>
-
-      <h3>1. Быстрый старт</h3>
-      <ol>
-        <li>Вверху впиши <b>объект</b> и <b>клиента</b> (имя, телефон, адрес).</li>
-        <li>Выбери вкладку: <b>Демонтаж · Стройка · Черновая · Финиш · Инженерка · Прочее</b>.</li>
-        <li>В нужных строках введи <b>количество</b> (м², штуки, метры) — сумма считается сама.</li>
-        <li>Внизу виден <b>итог</b> и примерный <b>срок в днях</b>.</li>
-        <li>Жми <span class="hp-b">Создать КП →</span> и <span class="hp-b">Скачать PDF</span> — файл можно отправить клиенту.</li>
-      </ol>
-
-      <h3>2. Помещения</h3>
-      <p>Строка <b>«Считаем:»</b> — нажми <span class="hp-b">+ Помещение</span> («Кухня», «Санузел», «Фасад») и вводи объёмы отдельно для каждого. Смета и КП покажут разбивку по комнатам.</p>
-
-      <p>На объекте открой <span class="hp-b">Обмер помещений</span>, выбери или добавь комнату и выбери миллиметры или сантиметры и введи размеры. Площадь в смете отображается в м². Для комнаты сложной формы можно указать измеренные площадь пола и периметр. Введи каждый типоразмер окна и двери с его количеством. Выбери объём и работу, затем нажми «В смету». Можно назначить один и тот же объём нескольким работам. Правка количества прямо в строке работы переводит её на ручной ввод только для этого помещения.</p>
-      <p><b>Элементы и коммуникации.</b> В комнате выберите нишу, короб, колонну, откос, канализацию или инженерную отметку. Укажите привязку и размеры. Для существующего элемента достаточно обмера. Для отделки выберите комплект, проверьте грани, расход и цены, затем подтвердите строки. После изменения размеров проверьте их ещё раз. «Печать ведомости обмера» выдаёт лист по всем помещениям.</p>
-      <p><b>Договор и аванс.</b> Из готового КП можно зафиксировать согласованную смету, напечатать свой текст договора с приложением и зарегистрировать подписание. После сверки с банком или кассой внесите поступление. Реестр открывается через «Сметы и сделки». Данные хранятся в этом браузере.</p>
-      <h3>3. Работы и поиск</h3>
-      <p>Цену в любой строке можно править прямо на месте — правка запомнится. Строка <b>🔍 Поиск</b> сверху: введи «штукатурка», «плитка стены» → тап по подсказке → перескочит на нужную строку и поставит курсор в кол-во.</p>
-
-      <h3>4. Свой прайс из Excel</h3>
-      <p>Кнопка <span class="hp-b">📚 Справочник</span> → <span class="hp-b">⬇ Скачать шаблон</span> → впиши в Excel свои работы и цены → <span class="hp-b">⬆ Загрузить свой (Excel)</span>. Файл читается прямо в телефоне, никуда не отправляется. Вернуть исходный — <span class="hp-b">↺ Стартовый</span>.</p>
-
-      <h3>5. Свои работы</h3>
-      <p>В конце каждой вкладки блок <b>«➕ Добавить свою работу»</b>: название → единица → цена → количество → <span class="hp-b">Занести в смету ✓</span>.</p>
-
-      <h3>6. Сроки и бригада</h3>
-      <p>Блок <b>⏱ Сроки и бригада</b>. «По расчёту» — прикидка системы из объёмов и бригады, впритык. В колонку <b>«Закладываю»</b> ставь свои дни с запасом на выходные и форс-мажор — именно они идут в смету и КП.</p>
-
-      <h3>7. Материалы, надбавки, скидка</h3>
-      <p>Блок <b>％</b>: материалы (% от работ), транспортные, накладные, скидка клиенту (отдельной строкой) и аванс по этапу (в условия оплаты КП).</p>
-
-      <h3>8. Сохранение смет</h3>
-      <p><span class="hp-b">💾 Сохранить смету</span> — номер присвоится сам (260709-1). <span class="hp-b">🗂 Мои сметы</span> — весь архив с поиском и пометкой «кому отправили». Открыл старую, поправил, сохранил — создастся дубль, прежняя версия останется.</p>
-
-      <h3>9. КП и PDF</h3>
-      <p><span class="hp-b">Создать КП →</span> — готовый документ с названием твоей компании (впиши один раз — запомнится). <span class="hp-b">Скачать PDF</span> → «Сохранить как PDF» → отправь клиенту. <span class="hp-b">← К расчёту</span> — вернуться и поправить.</p>
-
-      <h3>10. Ещё</h3>
-      <p><b>Выгрузка:</b> CSV для Excel, JSON для CRM, «Копировать смету». <b>Сравнение:</b> «⚖ Сравнить с конкурентом» — загрузи чужую смету, увидишь где ты дешевле и чего у другого не хватает. <b>Оформление:</b> 🎨 — тема и цвет.</p>
-
-      <div class="hp-tip">Данные хранятся только в этом браузере — на другом устройстве их не будет. Важные сметы дополнительно сохраняй в PDF.</div>
-    </div>
+<dialog class="workflow-dialog" id="welcomeModal" aria-labelledby="welcomeTitle">
+  <h2 id="welcomeTitle">С чего начать?</h2>
+  <ol><li><b>Добавьте первую комнату.</b> Имя клиента и адрес можно заполнить перед выпуском КП.</li>
+  <li><b>Внесите замеры.</b> Выберите мм или см, введите размеры, добавьте окна, ниши и коммуникации.</li>
+  <li><b>Соберите предложение.</b> Выберите работы и материалы, проверьте цены и откройте КП.</li></ol>
+  <p>Пошаговая помощь всегда под кнопкой «? Инструкция».</p>
+  <div class="route-buttons"><button class="btn gold" id="welcomeSurvey" type="button" autofocus>Начать замер</button><button class="btn" id="welcomeCatalog" type="button">У меня уже есть объёмы</button><button class="guide-link" id="welcomeSkip" type="button">Закрыть</button></div>
+</dialog>
+<dialog class="workflow-dialog" id="helpModal" aria-labelledby="guideTitle">
+  <header><h2 id="guideTitle">Инструкция</h2><button class="btn" id="helpClose" type="button" autofocus>Вернуться к расчёту</button></header>
+  <div class="guide-content">
+    <details id="guideStart"><summary>С чего начать на объекте?</summary><p>Нажмите «Начать замер», впишите название первой комнаты и нажмите «Добавить помещение». Если площади уже известны, выберите «Есть готовые объёмы» и вносите количества прямо в каталог.</p></details>
+    <details id="guideRoom"><summary>Как замерить комнату?</summary><ol><li>Выберите единицы и форму пола. Для прямоугольника измерьте две соседние стены и высоту потолка. Для сложной комнаты введите площадь в м² и полный периметр.</li><li>Добавьте двери и окна. Площадь проёмов вычтется из стен, ширина дверей — из длины плинтуса.</li><li>Проверьте объёмы. Комната 4000 × 3000 мм даёт 12 м² пола. Переключатель мм/см сохраняет фактический размер.</li></ol></details>
+    <details id="guideElements"><summary>Как учесть нишу, выступ, откос или трубу?</summary><ol><li>В комнате выберите элемент в поле «Что нашли на объекте» и нажмите «Добавить элемент».</li><li>Укажите размеры и место. Для трубы запишите, например, «стена с окном, 800 мм от левого угла до центра трубы». Высоту отсчитывайте от верха готового пола.</li><li>Для ведомости оставьте «Только зафиксировать на замере». Для сметы выберите отделку или монтаж, проверьте количество, расход и цены, затем подтвердите строки.</li></ol></details>
+    <details id="guideEstimate"><summary>Как перенести объёмы в смету и проверить строки?</summary><ol><li>Для пола нажмите «Добавить только работу» либо «Подобрать работу и материалы». Во втором случае выберите покрытие и укажите цены материалов. Снимите отметку с материалов заказчика.</li><li>Для других поверхностей выберите объём и работу в блоке «Работы по обмеру». Для отдельных элементов используйте их комплект отделки. Одну и ту же работу учитывайте один раз.</li><li>Откройте «Проверить строки помещения» и сверьте количества. Правка количества в каталоге переводит позицию этой комнаты на ручной ввод.</li><li>Проверьте сроки, скидку и условия. Процент материалов действует на работы каталога, материалы комплектов идут отдельными строками.</li></ol></details>
+    <details id="guideQuote"><summary>Как оформить КП со своим логотипом?</summary><p>Заполните «Объект и клиент», откройте КП. Впишите компанию и контакты, раскройте «Логотип и реквизиты исполнителя». Проверьте итог, срок и аванс. «Скачать PDF» открывает печать: выберите сохранение в PDF. Готовый файл можно отправить, когда появится связь.</p></details>
+    <details id="guideDeal"><summary>Как оформить договор и отметить предоплату?</summary><ol><li>В КП откройте «К договору и предоплате». Проверьте стороны, объект, сумму и аванс, зафиксируйте согласованную смету.</li><li>Вставьте текст договора вашей компании и сохраните. Проверьте договор со сметой. Стороны могут поставить подписи на экране или подписать распечатку. Для бумажного экземпляра укажите дату и номер подписанного документа.</li><li>Сохраните подписанный экземпляр в PDF. После поступления денег внесите фактическую сумму, дату и номер операции. Открыть сделку повторно можно через «Сметы и сделки».</li></ol></details>
+    <details id="guideStorage"><summary>Как продолжить позже или на ноутбуке?</summary><p>Черновик сохраняется на этом устройстве. «Сохранить версию в архив» создаёт отдельную копию сметы. «Очистить текущий объект» удаляет текущий черновик, архивные версии и сделки остаются.</p><p>Перед выездом откройте «Без интернета и перенос на ноутбук» и дождитесь сообщения о готовности. Для переноса скачайте файл объекта и откройте его через тот же раздел на другом устройстве. Архив и журнал подписанных сделок остаются на исходном устройстве. Подписанный договор передавайте в PDF.</p></details>
+    <details id="guideCatalog"><summary>Где изменить прайс, добавить свою работу и выгрузить смету?</summary><p>В «Прайсе работ» можно скачать шаблон и загрузить свой список. Быстро найти строку поможет поиск в каталоге. Для разовой услуги заполните «Добавить свою работу» в нужной вкладке. Внизу сметы доступны CSV для Excel, JSON для CRM и сравнение с другой сметой.</p></details>
   </div>
-</div>
+</dialog>
+<dialog class="workflow-dialog" id="clearModal" aria-labelledby="clearTitle">
+<h2 id="clearTitle">Очистить текущий объект?</h2><p>Будут удалены данные клиента, комнаты, замеры, строки сметы и черновик КП этого объекта. Версии в архиве, сделки и оформление компании сохранятся.</p><div class="route-buttons"><button class="btn gold" id="clearCancel" type="button" autofocus>Оставить объект</button><button class="btn" id="clearConfirm" type="button">Очистить текущий объект</button></div></dialog>
 
 <!-- СПРАВОЧНИК РАБОТ -->
 <div class="modal" id="refModal">
@@ -1034,9 +1078,18 @@ let S = {
 
 const ARC_KEY = 'stroysmeta_archive_v1';
 function loadArc() { try { return JSON.parse(localStorage.getItem(ARC_KEY)) || []; } catch (e) { return []; } }
-function saveArc(a) { try { localStorage.setItem(ARC_KEY, JSON.stringify(a)); } catch (e) {} }
+function saveArc(a) { try { localStorage.setItem(ARC_KEY, JSON.stringify(a)); return true; } catch { toast('Архив заполнен или недоступен. Скачайте файл объекта.'); return false; } }
 
-function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+function save() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(S));
+    setDraftStatus('Черновик сохранён в этом браузере');
+    return true;
+  } catch {
+    setDraftStatus('Черновик не сохранён. Скачайте файл объекта.');
+    return false;
+  }
+}
 function load() {
   try {
     const raw = localStorage.getItem(LS_KEY);
@@ -1261,6 +1314,7 @@ function renderMeasureRoom() {
   measureEl('UnitHint').textContent = surveyUnitHint();
   for (const suffix of document.querySelectorAll('[data-length-unit]')) suffix.textContent = surveyUnit();
   const room = currentMeasureRoom();
+  measureEl('RoomName').value = S.roomDraft || '';
   const select = measureEl('Room');
   select.replaceChildren(new Option('Весь объект', 'all'));
   for (const r of S.rooms) select.add(new Option(r.name, r.id));
@@ -1470,6 +1524,7 @@ function bindMeasure() {
     const input = measureEl('RoomName'), name = input.value.trim();
     if (!name) { input.focus(); return; }
     input.value = '';
+    S.roomDraft = '';
     addRoom(name);
     measureEl('Length').focus();
   };
@@ -1497,6 +1552,9 @@ function bindMeasure() {
   measureEl('Apply').onclick = () => {
     const room = currentMeasureRoom(), id = measureEl('Work').value, key = measureEl('Source').value;
     if (!room || measureUnit(getItem(id)?.unit) !== MEASURE_SOURCES[key].unit || roomGeometry(room.measure).error) return;
+    if (room.measure.elements?.some(f => f.applied && elementPackage(f,room.measure).rows.some(r => r.enabled && r.catalogId === id && ((key === 'floor' && f.type === 'floorFinish') || (key === 'walls' && f.type === 'wallFinish'))))) {
+      toast('Эта работа уже включена в комплект отделки помещения'); return;
+    }
     room.measure.links[id] = key;
     updateMeasuredQuantities();
     toast('Объём внесён в смету');
@@ -1822,7 +1880,10 @@ function renderElements(m) {
       m.elements = m.elements.filter(x => x.id !== f.id);
       update(true);
     });
-    body.append(size, faces, preview, finish, rows, message, apply);
+    if (['floorFinish','wallFinish'].includes(f.type)) {
+      const notes=el('details');notes.append(el('summary',null,'Название и привязка для ведомости'),size,faces);
+      body.append(preview,finish,rows,message,apply,notes);
+    } else body.append(size,faces,preview,finish,rows,message,apply);
     if (f.finish) {
       const presetBox = el('details'); presetBox.appendChild(el('summary',null,'Сохранить комплект для следующих замеров'));
       const form=el('div','measure-line'), label=el('label',null,'Название комплекта'), input=el('input'), button=el('button','btn','Сохранить комплект');
@@ -1965,7 +2026,9 @@ function buildRow(it, deletable) {
   const q = el('input', 'qty'); q.type = 'number'; q.min = '0'; q.step = '0.01'; q.placeholder = '0';
   q.setAttribute('inputmode', 'decimal');
   const sum = el('div', 'sum', '—');
-  r.append(nm, pr, q, sum);
+  pr.setAttribute('aria-label', 'Цена за ' + it.unit + ' · ' + it.name);
+  q.setAttribute('aria-label', 'Количество · ' + it.name);
+  r.append(nm, el('span','field-caption','Цена, ₽'), el('span','field-caption','Количество'), el('span','field-caption','Сумма'), pr, q, sum);
   if (deletable) {
     const d = el('button', 'del', '✕'); d.type = 'button'; d.title = 'Удалить свою работу';
     d.addEventListener('click', () => {
@@ -2028,10 +2091,18 @@ function buildCustomForm() {
   sumline.append(sumv, btn);
   f.appendChild(sumline);
 
+  const draftKey = S.tab + ':' + S.room;
+  const draft = S.workDrafts?.[draftKey] || {};
+  name.value=draft.name || ''; unit.value=draft.unit || UNITS[0]; pr.value=draft.price || ''; qty.value=draft.qty || '';
+  f.addEventListener('input', () => {
+    (S.workDrafts ||= {})[draftKey] = {name:name.value, unit:unit.value, price:pr.value, qty:qty.value};
+    save();
+  });
   const upd = () => {
     const t = num(pr.value) * num(qty.value);
     sumv.textContent = t > 0 ? 'Сумма: ' + fmt(t) : 'Сумма: —';
   };
+  upd();
   pr.addEventListener('input', upd);
   qty.addEventListener('input', upd);
 
@@ -2046,6 +2117,7 @@ function buildCustomForm() {
       name: name.value.trim(), unit: unit.value,
       price: num(pr.value), rate: 0,
     });
+    delete (S.workDrafts ||= {})[draftKey];
     S.q[id] = { [S.room]: num(qty.value) };
     renderSections(); save();
     toast('Занесено в смету ✓');
@@ -2159,6 +2231,9 @@ function recalc() {
 
   document.getElementById('bEst').textContent = fmt(c.grand);
   document.getElementById('dockTotal').textContent = fmt(c.grand);
+  renderRoomReview(c);
+  updateRoute();
+  document.getElementById('btnKP').hidden = c.grand <= 0;
   document.getElementById('dockMeasure').hidden = c.grand > 0;
   document.getElementById('btnKPdock').hidden = c.grand <= 0;
   document.getElementById('dockTerm').textContent = c.totalDays > 0 ? `⏱ ~${c.totalDays} раб. дн.` : '';
@@ -2334,7 +2409,7 @@ function jumpTo(it) {
 
 /* ================= КП ================= */
 
-const KP_FIELDS = ['company', 'num', 'client', 'object', 'note', 'phone', 'mail', 'manager'];
+const KP_FIELDS = ['company', 'num', 'client', 'object', 'note', 'phone', 'mail', 'manager', 'details'];
 const kpEl = id => document.getElementById(id);
 const kpInputId = f => 'kp' + f.charAt(0).toUpperCase() + f.slice(1);
 const DATE_FMT = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2357,6 +2432,7 @@ function openKP() {
   const now = new Date(), valid = new Date(now.getTime() + 14 * 86400000);
   kpEl('kpDate').textContent = 'от ' + DATE_FMT.format(now);
   kpEl('kpValid').textContent = 'действительно до ' + DATE_FMT.format(valid);
+  renderBrand(); save();
   renderKPBody();
   document.body.classList.add('kp-open');
   document.title = 'КП ' + (S.kp.company || 'СТРОЙСМЕТА') + ' № ' + S.kp.num;
@@ -2469,6 +2545,7 @@ function kpText() {
   L.push(`Оплата: аванс ${S.pct.adv}% этапа, остаток по акту. Предложение действительно 14 дней.`);
   if (S.kp.note) { L.push(''); L.push('Комментарий: ' + S.kp.note); }
   const contacts = [S.kp.phone, S.kp.mail, S.kp.manager].filter(Boolean).join(' · ');
+  if (S.kp.details) L.push(S.kp.details);
   if (contacts) L.push('Контакты: ' + contacts);
   return L.join('\n');
 }
@@ -2856,19 +2933,20 @@ function saveSmeta() {
     total: Math.round(c.grand), days: c.totalDays, sentTo: '',
     data: JSON.parse(JSON.stringify({ q: S.q, priceOv: S.priceOv, custom: S.custom, rooms: S.rooms, crew: S.crew, daysOv: S.daysOv, pct: S.pct, proj: S.proj, kp: S.kp })),
   });
-  saveArc(arc);
+  if (!saveArc(arc)) return;
   S.curNum = num; S.kp.num = num;
   save(); updateCurNum();
   toast('Сохранено: смета № ' + num);
 }
 
 function companyDetails() {
-  return Object.fromEntries(['company','phone','mail','manager'].map(k => [k, S.kp[k] || '']));
+  return Object.fromEntries(['company','phone','mail','manager','logo','details'].map(k => [k, S.kp[k] || '']));
 }
 function openSmeta(entry) {
   const company = companyDetails();
   Object.assign(S, JSON.parse(JSON.stringify(entry.data)));
   S.kp = Object.assign(company, entry.data.kp || {});
+  S.roomDraft = ''; S.workDrafts = {}; S.surveyOpen = false;
   S.room = 'all';
   S.curNum = entry.num; S.kp.num = entry.num;
   save();
@@ -2957,7 +3035,7 @@ function renderDeal() {
       ['client','object','company'].forEach(k=>{kpEl(kpInputId(k)).value=S.kp[k];});
       save();
       const data=smetaData();
-      const record={id:uid(), num:S.kp.num, created:new Date().toISOString(), client:client.value.trim(), object:object.value.trim(), company:company.value.trim(), total, advance:amount, quote:frozenQuoteText(), data, template:localStorage.getItem('stroysmeta_contract_form') || '', signed:null, payments:[], link:''};
+      const record={logo:S.kp.logo || '', details:S.kp.details || '', id:uid(), num:S.kp.num, created:new Date().toISOString(), client:client.value.trim(), object:object.value.trim(), company:company.value.trim(), total, advance:amount, quote:frozenQuoteText(), data, template:localStorage.getItem('stroysmeta_contract_form') || '', signed:null, payments:[], link:''};
       dealStore(entries=>{
         if (entries.some(x=>x.num===record.num)) return 'Этот номер уже зафиксирован. Откройте сделку или измените номер КП.';
         entries.unshift(record);activeDeal=record.id;
@@ -2995,6 +3073,7 @@ function renderDeal() {
     printDeal(d);
   });
   if (!d.signed) {
+    if (d.template) offerScreenSigning(body, d, modify, unsavedTemplate);
     const ref=dealControl(body,'Номер или ссылка на подписанный договор');
     const date=dealControl(body,'Дата подписания');date.type='date';
     dealButton(body,'Отметить фактическое подписание',()=>modify(cur=>{
@@ -3033,9 +3112,11 @@ function renderDeal() {
 function printDeal(d) {
   const target=document.getElementById('dealPrint');
   target.replaceChildren();
-  const tags={'заказчик':d.client,'исполнитель':d.company,'объект':d.object,'номер':d.num,'сумма':cashText(d.total),'аванс':cashText(d.advance)};
   if (d.template) {
-    const contract=el('section'); contract.append(el('h1',null,'Договор № ' + d.num),el('div','deal-text',d.template.replace(/\{(заказчик|исполнитель|объект|номер|сумма|аванс)\}/g,(_,k)=>tags[k])));
+    const contract=el('section'); contract.append(el('h1',null,'Договор № ' + d.num),el('div','deal-text',contractText(d)));
+    if (d.logo) { const logo=el('img','contract-logo');logo.src=d.logo;logo.alt='Логотип исполнителя';contract.prepend(logo); }
+    if (d.details) contract.append(el('p','deal-text',d.details));
+    appendSignatures(contract,d);
     target.appendChild(contract);
   }
   const appendix=el('section');
@@ -3063,7 +3144,7 @@ function renderArc() {
   }
   if (!arc.length && deals.length) return;
   if (!arc.length) {
-    box.appendChild(el('div', 'modal-empty', all.length ? 'Ничего не найдено.' : 'Пока нет сохранённых смет. Посчитай и нажми «💾 Сохранить смету».'));
+    box.appendChild(el('div', 'modal-empty', all.length ? 'Ничего не найдено.' : 'Пока нет сохранённых смет. Нажмите «Сохранить версию в архив» под готовой сметой.'));
     return;
   }
   arc.forEach(e => {
@@ -3200,6 +3281,266 @@ async function copyText(txt, msg) {
   }
 }
 
+const byId = id => document.getElementById(id);
+const FIRST_VISIT_KEY = 'stroysmeta_welcome_v1';
+
+function setDraftStatus(message) {
+  const node = byId('draftState');
+  if (node && node.textContent !== message) node.textContent = message;
+}
+function hasProject(s = S) {
+  return Boolean(s.roomDraft || s.rooms.length || s.custom.length || Object.keys(s.workDrafts || {}).length ||
+    Object.values(s.q).some(map => Object.keys(map).length) || Object.values(s.proj).some(Boolean) || s.curNum || s.kp.num || Object.keys(s.priceOv).length);
+}
+function updateRoute() {
+  const active = Boolean(S.rooms.length || S.roomDraft);
+  const label = active ? 'Продолжить замер' : 'Начать замер';
+  byId('startMeasure').textContent = measureEl('Card').open && currentMeasureRoom() ? 'К текущей комнате' : label;
+  byId('dockMeasure').textContent = label;
+  byId('routeTitle').textContent = active ? (currentMeasureRoom()?.name || S.roomDraft || 'Обмер объекта') : 'Работа на объекте';
+}
+function startSurvey() {
+  measureEl('Card').open = true;
+  const room = currentMeasureRoom();
+  const first = room ? (room.measure?.mode === 'outline' ? 'Area' : 'Length') : 'RoomName';
+  measureEl('Card').scrollIntoView({block:'start'});
+  measureEl(first).focus({preventScroll:true});
+  updateRoute();
+}
+function startCatalog() {
+  measureEl('Card').open = false;
+  byId('tabs').scrollIntoView({block:'start'});
+  byId('search').focus({preventScroll:true});
+}
+function renderRoomReview(c) {
+  const room = currentMeasureRoom();
+  const values = room && roomGeometry(room.measure).values;
+  byId('roomNext').hidden = !values;
+  if (!values) return;
+  byId('roomNextTitle').textContent = 'Пол · ' + room.name + ' · ' + fmtN.format(values.floor) + ' м²';
+  const lines = [];
+  for (const line of [...c.lines, ...c.materials]) {
+    const pair = lineRooms(line).find(([id]) => id === room.id);
+    if (pair) lines.push(el('p',null,line.it.name + ' · ' + fmtN.format(pair[1]) + ' ' + line.it.unit + ' · ' + fmt(line.p * pair[1])));
+  }
+  byId('roomReview').querySelector('summary').textContent = 'Проверить строки помещения (' + lines.length + ')';
+  byId('roomLines').replaceChildren(...(lines.length ? lines : [el('p',null,'Замер готов. Выберите работу или комплект для включения в смету.')]));
+}
+function renderBrand() {
+  const logo = byId('brandLogo'), details = byId('printedDetails');
+  logo.hidden = !S.kp.logo; byId('removeLogo').hidden = !S.kp.logo;
+  if (S.kp.logo) logo.src = S.kp.logo; else logo.removeAttribute('src');
+  details.textContent = S.kp.details || ''; details.hidden = !details.textContent.trim();
+}
+async function readBrandImage(file) {
+  if (!['image/png','image/jpeg'].includes(file.type) || file.size > 8 * 1024 * 1024) throw Error('Выберите PNG или JPEG до 8 МБ.');
+  const url=URL.createObjectURL(file);
+  try {
+    const img=new Image(); img.src=url; await img.decode();
+    const scale=Math.min(1,520/img.width,220/img.height);
+    const canvas=el('canvas');canvas.width=Math.max(1,Math.round(scale*img.width));canvas.height=Math.max(1,Math.round(scale*img.height));
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/png');
+  } finally { URL.revokeObjectURL(url); }
+}
+const projectFields = ['proj','rooms','room','roomDraft','surveyOpen','workDrafts','q','priceOv','custom','crew','daysOv','pct','kp','tab','curNum','elementPresets','refUser'];
+function exportProject() {
+  const data=Object.fromEntries(projectFields.filter(k => S[k] !== undefined).map(k => [k,S[k]]));
+  data.measureUnit=S.ui.measureUnit || 'mm';
+  const name=(S.proj.name || currentMeasureRoom()?.name || 'Замер').replace(/[\\/:*?"<>|]/g,'-').slice(0,80);
+  downloadFile(name + '.stroysmeta.json',JSON.stringify({format:'stroysmeta-project/1',data}),'application/json');
+}
+function decodeProject(raw) {
+  const fail=()=>{ throw Error('Формат объекта не распознан. Выберите файл, скачанный кнопкой «Скачать файл объекта».'); };
+  const envelope=JSON.parse(raw,(k,v)=>{if (['__proto__','constructor','prototype'].includes(k)) fail();return v;});
+  const p=envelope?.data, map=o=>o !== null && typeof o==='object' && !Array.isArray(o);
+  if(envelope?.format!=='stroysmeta-project/1' || !map(p) || !['mm','cm'].includes(p.measureUnit) ||
+    !TABS.some(t=>t.id===p.tab) || !['q','priceOv','kp','proj','crew','daysOv','pct'].every(k=>map(p[k])) ||
+    !Array.isArray(p.custom) || !Array.isArray(p.rooms) || typeof p.room!=='string') fail();
+  const safeId=v=>typeof v==='string' && /^[a-zA-Z0-9_-]{1,100}$/.test(v);
+  const list=(a,check)=>Array.isArray(a)&&a.every(check);
+  if (!p.rooms.every(r=>map(r)&&safeId(r.id)&&typeof r.name==='string') || new Set(p.rooms.map(r=>r.id)).size!==p.rooms.length ||
+      (p.room!=='all' && !p.rooms.some(r=>r.id===p.room))) fail();
+  for(const r of p.rooms) {
+    const m=r.measure;if(m===undefined) continue;
+    if(!map(m) || !['rect','outline'].includes(m.mode) || !map(m.links) || !list(m.openings,o=>map(o)&&['window','door'].includes(o.type))) fail();
+    if(!Object.entries(m.links).every(([k,v])=>safeId(k)&&Object.hasOwn(MEASURE_SOURCES,v))) fail();
+    if(m.elements && !list(m.elements,f=>map(f)&&safeId(f.id)&&Object.hasOwn(ELEMENT_TYPES,f.type)&&map(f.faces)&&map(f.edits)&&Object.values(f.edits).every(map)&&(!f.applied || (typeof f.applied.signature==='string'&&list(f.applied.rows,row=>map(row)&&['work','material'].includes(row.kind)&&Number.isFinite(row.price)&&Number.isFinite(row.qty)&&Number.isFinite(row.total)))))) fail();
+  }
+  if(!p.custom.every(i=>map(i)&&safeId(i.id)&&typeof i.name==='string'&&typeof i.unit==='string'&&[0,1,2,3].includes(i.stage)&&TABS.some(t=>t.id===i.tab)) ||
+    !Object.entries(p.q).every(([k,v])=>safeId(k)&&map(v)&&Object.values(v).every(n=>Number.isFinite(n)&&n>=0)) ||
+    ![p.proj,p.kp].every(o=>Object.values(o).every(v=>v==null || typeof v==='string')) ||
+    (p.kp.logo && !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(p.kp.logo)) ||
+    (p.elementPresets && !list(p.elementPresets,v=>map(v)&&map(v.edits))) || (p.refUser && !list(p.refUser,v=>map(v)&&typeof v.name==='string')) ||
+    (p.workDrafts && !map(p.workDrafts))) fail();
+  return p;
+}
+let stagedProject=null;
+function openImportedProject(p) {
+  const previous=S;
+  const clean=Object.fromEntries(projectFields.filter(k=>p[k]!==undefined).map(k=>[k,p[k]]));
+  S={...clean,ui:{...previous.ui,measureUnit:p.measureUnit}, surveyOpen:p.surveyOpen ?? true};
+  try {
+    bindProjFields(); renderTabs(); renderRooms(); renderSections();
+    if(!save()) throw Error('Недостаточно места для нового черновика.');
+  } catch(error) {
+    S=previous; bindProjFields(); renderTabs(); renderRooms(); renderSections(); throw error;
+  }
+  resetWorkflowView(); updateCurNum();
+  if (S.surveyOpen) startSurvey();
+}
+function resetWorkflowView(){
+  measureEl('RoomName').value=S.roomDraft || '';
+  measureEl('Card').open=Boolean(S.surveyOpen);
+  byId('roomReview').open=false;
+  for(const [id,key] of Object.entries({pMat:'mat',pTrans:'trans',pOver:'over',pDisc:'disc',pAdv:'adv'})) byId(id).value=S.pct[key];
+  updateRoute();
+}
+function openClearDialog(action) {
+  const dialog=byId('clearModal');
+  byId('clearConfirm').onclick=()=>{dialog.close();action();};
+  dialog.showModal();
+}
+function bindFieldWorkflow() {
+  byId('startMeasure').onclick=startSurvey;byId('startCatalog').onclick=startCatalog;
+  byId('clearCancel').onclick=()=>byId('clearModal').close();
+  const welcome=byId('welcomeModal'), guide=byId('helpModal');
+  let lastField=null, returnField=null, returnScroll=0;
+  document.addEventListener('focusin',e=>{if(!e.target.closest('dialog') && e.target.matches('input,select,textarea')) lastField=e.target;});
+  welcome.addEventListener('close',()=>{try{localStorage.setItem(FIRST_VISIT_KEY,'1');}catch{}});
+  byId('welcomeSurvey').onclick=()=>{welcome.close();startSurvey();};
+  byId('welcomeCatalog').onclick=()=>{welcome.close();startCatalog();};
+  byId('welcomeSkip').onclick=()=>welcome.close();
+  document.querySelectorAll('[data-guide]').forEach(btn=>{btn.onclick=()=>{
+    const roomOpen=measureEl('Card').open, editing=lastField?.isConnected && lastField.getClientRects().length;
+    returnField=editing ? lastField : btn; returnScroll=window.scrollY;
+    const topic=btn.id==='dockHelp' && roomOpen ? 'guideRoom' : btn.dataset.guide;
+    guide.querySelectorAll('details').forEach(d=>{d.open=d.id===topic;});
+    byId('helpClose').textContent=roomOpen ? 'Вернуться к замеру' : 'Вернуться к расчёту';
+    guide.showModal(); byId(topic).scrollIntoView({block:'nearest'});
+  };});
+  byId('helpClose').onclick=()=>guide.close();
+  guide.addEventListener('close',()=>{returnField?.focus({preventScroll:true});window.scrollTo(0,returnScroll);});
+  measureEl('Card').addEventListener('toggle',()=>{const open=measureEl('Card').open;if(open!==Boolean(S.surveyOpen)){S.surveyOpen=open;save();}updateRoute();});
+  measureEl('RoomName').addEventListener('input',e=>{S.roomDraft=e.target.value;save();updateRoute();});
+  byId('floorLabor').onclick=()=>{
+    measureEl('Source').value='floor';measureEl('Work').value='';renderMeasureWorks();
+    byId('workHeading').scrollIntoView({block:'start'});measureEl('Work').focus({preventScroll:true});
+  };
+  byId('floorKit').onclick=()=>{
+    const existing=currentMeasureRoom()?.measure?.elements?.find(f=>f.type==='floorFinish');
+    if(existing){const card=byId('element-'+existing.id);card.open=true;card.scrollIntoView({block:'start'});}
+    else {byId('elementType').value='floorFinish';byId('elementType').onchange();byId('elementAdd').click();}
+  };
+  byId('exportProject').onclick=exportProject;
+  byId('importProject').onclick=()=>byId('projectFile').click();
+  byId('projectFile').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';stagedProject=null;byId('transferConfirm').hidden=true;
+    if(!file) return;
+    try{
+      if(file.size>8*1024*1024) throw Error('Размер файла превышает 8 МБ.');
+      stagedProject=decodeProject(await file.text());
+      const p=stagedProject;
+      byId('importSummary').textContent='Открыть «'+(p.proj.name||'Объект')+'»? Помещений: '+p.rooms.length+'. '+(hasProject()?'Текущий черновик будет заменён. Его можно сначала скачать.':'');
+      byId('transferConfirm').hidden=false;byId('transferStatus').textContent='';
+    }catch(error){byId('transferStatus').textContent=error instanceof SyntaxError?'Выберите файл объекта в формате JSON.':error.message;}
+  };
+  byId('cancelImport').onclick=()=>{stagedProject=null;byId('transferConfirm').hidden=true;};
+  byId('applyImport').onclick=()=>{
+    if(!stagedProject)return;
+    try{openImportedProject(stagedProject);byId('cancelImport').click();byId('transferStatus').textContent='Объект открыт.';}
+    catch(error){byId('transferStatus').textContent='Объект не открыт. '+error.message;}
+  };
+  byId('brandFile').onchange=async e=>{
+    const input=e.target,file=input.files[0];input.value='';if(!file)return;
+    try {S.kp.logo=await readBrandImage(file);renderBrand();if(!save())toast('Логотип не сохранён в браузере. Скачайте файл объекта.');}
+    catch(error){toast(error.message);}
+  };
+  byId('removeLogo').onclick=()=>{delete S.kp.logo;renderBrand();save();};
+}
+function restoreFieldWorkflow() {
+  const existing=hasProject();
+  resetWorkflowView();
+  try {
+    if(!localStorage.getItem(FIRST_VISIT_KEY)){
+      if(existing || loadArc().length || readDeals().length) localStorage.setItem(FIRST_VISIT_KEY,'1');
+      else byId('welcomeModal').showModal();
+    }
+    if(existing && localStorage.getItem(LS_KEY)) setDraftStatus('Черновик сохранён в этом браузере');
+  } catch {setDraftStatus('Хранилище недоступно. Скачайте файл объекта перед закрытием.');}
+  prepareInstall();
+  prepareOffline();
+}
+let installPrompt;
+window.addEventListener('beforeinstallprompt', event => {event.preventDefault();installPrompt=event;});
+function prepareInstall(){
+  if(!['calculiator-stroika.ru','www.calculiator-stroika.ru','localhost','127.0.0.1'].includes(location.hostname)) return;
+  const manifest=el('link');manifest.rel='manifest';manifest.href='./stroysmeta.webmanifest';document.head.append(manifest);
+  const icon=el('link');icon.rel='apple-touch-icon';icon.href='./stroysmeta-192.png';document.head.append(icon);
+  const block=byId('installBlock');block.hidden=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+  window.addEventListener('appinstalled',()=>{block.hidden=true;});
+  byId('installApp').onclick=async()=>{
+    if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice;return;}
+    const hint=byId('installHint');hint.hidden=false;hint.textContent='На iPhone или iPad откройте меню «Поделиться» в Safari и выберите «На экран Домой». На Android и компьютере откройте меню браузера и выберите установку приложения, если она доступна.';
+  };
+}
+async function prepareOffline() {
+  const node=byId('offlineState');
+  if(location.protocol==='file:'){node.textContent='Открыт автономный файл калькулятора. Для переноса скачайте файл объекта.';return;}
+  try{
+    if(!navigator.serviceWorker) throw Error();
+    await navigator.serviceWorker.register('./stroysmeta-sw.js');
+    const ready=await navigator.serviceWorker.ready;
+    const channel=new MessageChannel();
+    const response=new Promise((resolve,reject)=>{const timer=setTimeout(reject,6000);channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);};});
+    ready.active.postMessage({type:'prepare',url:location.href},[channel.port2]);
+    if(!await response) throw Error();
+    node.textContent='Готово к работе без интернета на этом устройстве. Открывайте этот же адрес в этом браузере.';
+  }catch{node.textContent='Автономный запуск пока не подготовлен. Откройте этот адрес с интернетом перед выездом.';}
+}
+function signaturePad(container,label) {
+  const signer=dealControl(container,'ФИО · '+label), pad=el('canvas','sign-pad');
+  pad.width=760;pad.height=240;pad.setAttribute('aria-label','Поле подписи · '+label);
+  container.append(pad);
+  const pen=pad.getContext('2d');pen.lineWidth=3;pen.lineCap='round';pen.strokeStyle='#17202a';
+  let active=null, drawn=false;
+  function point(e){const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height];}
+  pad.onpointerdown=e=>{if(active!==null)return;e.preventDefault();active=e.pointerId;pad.setPointerCapture(active);pen.beginPath();pen.moveTo(...point(e));};
+  pad.onpointermove=e=>{if(e.pointerId!==active)return;pen.lineTo(...point(e));pen.stroke();drawn=true;};
+  pad.onlostpointercapture=()=>{active=null;};
+  dealButton(container,'Очистить подпись · '+label,()=>{pen.clearRect(0,0,pad.width,pad.height);drawn=false;});
+  return ()=>drawn && signer.value.trim() ? {name:signer.value.trim(),image:pad.toDataURL('image/png')} : null;
+}
+function offerScreenSigning(body,d,modify,unsaved) {
+  const panel=el('details'), heading=el('summary',null,'Подписать на экране');
+  panel.append(heading,el('p',null,'Прочитайте договор и согласованную смету. Каждый участник вводит своё ФИО и ставит подпись пальцем, стилусом или мышью. Изображения подписей войдут в печатный экземпляр.'));
+  panel.append(el('pre','deal-text',contractText(d)),el('pre','deal-text',d.quote));
+  if(d.details) panel.append(el('p','deal-text',d.details));
+  const executor=signaturePad(panel,'исполнитель'),client=signaturePad(panel,'заказчик');
+  const feedback=el('p','measure-note');feedback.setAttribute('role','status');panel.append(feedback);
+  dealButton(panel,'Зафиксировать обе подписи',()=>{
+    const a=executor(),b=client();
+    if(!a || !b || unsaved()){feedback.textContent=unsaved()?'Сохраните изменения в тексте договора.':'Нужны ФИО и подписи обеих сторон.';return;}
+    modify(cur=>{
+      if(cur.signed || cur.template!==d.template || cur.quote!==d.quote) return 'Сделка изменилась. Откройте её ещё раз.';
+      const now=new Date(), date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+      cur.signed={ref:'Подписи на экране · '+d.num,date,at:now.toISOString(),marks:[a,b]};
+    });
+  });
+  body.append(panel);
+}
+function contractText(d) {
+  const tags={'заказчик':d.client,'исполнитель':d.company,'объект':d.object,'номер':d.num,'сумма':cashText(d.total),'аванс':cashText(d.advance)};
+  return d.template.replace(/\{(заказчик|исполнитель|объект|номер|сумма|аванс)\}/g,(_,key)=>tags[key]);
+}
+function appendSignatures(contract,d) {
+  if(!d.signed?.marks) return;
+  const block=el('div','sign-print');block.append(el('p',null,'Дата подписания · '+d.signed.date));
+  d.signed.marks.forEach((mark,i)=>{const image=el('img');image.src=mark.image;image.alt='Подпись '+mark.name;
+    block.append(el('strong',null,(i===0?'Исполнитель · ':'Заказчик · ')+mark.name),image);});
+  contract.append(block);
+}
+
 function init() {
   load();
   bindMeasure();
@@ -3213,9 +3554,7 @@ function init() {
   maskPhone(document.getElementById('kpPhone'));
 
   // инструкция встроена в калькулятор — открывается всегда, без отдельного файла и 404
-  document.getElementById('btnHelp').addEventListener('click', () => document.getElementById('helpModal').classList.add('show'));
-  document.getElementById('helpClose').addEventListener('click', () => document.getElementById('helpModal').classList.remove('show'));
-  document.getElementById('helpModal').addEventListener('click', ev => { if (ev.target.id === 'helpModal') ev.currentTarget.classList.remove('show'); });
+  bindFieldWorkflow();
 
   // оформление
   applyUI(); renderThemePanel(); updateCurNum();
@@ -3308,10 +3647,7 @@ function init() {
   });
   search.addEventListener('blur', () => setTimeout(() => document.getElementById('sugg').classList.remove('show'), 150));
 
-  document.getElementById('dockMeasure').onclick = () => {
-    measureEl('Card').open=true;measureEl('Card').scrollIntoView({block:'start'});
-    if(!currentMeasureRoom()) measureEl('RoomName').focus();
-  };
+  document.getElementById('dockMeasure').onclick = startSurvey;
   document.getElementById('kpDeal').onclick = () => {
     if (!S.kp.num?.trim()) { toast('Укажите номер КП');return; }
     const existing=readDeals().find(d=>d.num===S.kp.num);
@@ -3336,6 +3672,7 @@ function init() {
   KP_FIELDS.forEach(f => {
     kpEl(kpInputId(f)).addEventListener('input', e => {
       S.kp[f] = e.target.value;
+      if (f === 'details') renderBrand();
       if (f === 'num' || f === 'company') document.title = 'КП ' + (S.kp.company || 'СТРОЙСМЕТА') + ' № ' + (S.kp.num || '');
       save();
     });
@@ -3360,19 +3697,20 @@ function init() {
     S.priceOv = {}; recalc(); save(); toast('Цены возвращены к прайсу');
   });
   document.getElementById('btnResetAll').addEventListener('click', ev => {
-    armConfirm(ev.currentTarget, 'Точно очистить всё?', () => {
+    openClearDialog(() => {
     const keepKp = companyDetails(), keepUi = S.ui, keepRef = S.refUser, keepPresets = S.elementPresets;
-    localStorage.removeItem(LS_KEY);
+    // One write replaces the current draft; the archive and deals use separate storage.
     S = { tab: 'dem', room: 'all', rooms: [], q: {}, priceOv: {}, custom: [], crew: { 1: 2, 2: 2, 3: 2 }, daysOv: { 1: 0, 2: 0, 3: 0 }, pct: { mat: 50, trans: 3, over: 6, disc: 0, adv: 70 }, proj: { name: '', clientName: '', phone: '', city: '', street: '', house: '', flat: '' }, kp: keepKp, ui: keepUi, elementPresets: keepPresets, curNum: '', refUser: keepRef };
     save();
     bindProjFields(); updateCurNum();
     ['pMat', 'pTrans', 'pOver', 'pDisc', 'pAdv'].forEach((id, i) => { document.getElementById(id).value = [50, 3, 6, 0, 70][i]; });
     renderTabs(); renderRooms(); renderSections();
-    toast('Расчёт очищен');
+    resetWorkflowView(); toast('Текущий объект очищен');
     });
   });
 
   recalc();
+  restoreFieldWorkflow();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
